@@ -1,0 +1,607 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Colours are defined as CSS variables so the same utility classes
+   (bg-bg, text-fg, border-line …) work in both light and dark themes.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #f1f5f9;
+  --surface: rgb(255 255 255 / 0.78);
+  --surface-strong: #ffffff;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --fg: #0b1120;
+  --fg-muted: #475569;
+  --fg-subtle: #556274;
+  --accent: #3b82f6;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-fg: #1d4ed8;
+  --accent-2: #06b6d4;
+  --accent-2-fg: #0e7490;
+  --ring: #2563eb;
+  --grid-line: rgb(15 23 42 / 0.055);
+  --shadow-color: 222 47% 11%;
+  --glow: rgb(37 99 235 / 0.18);
+}
+
+.dark {
+  --bg: #0b1120;
+  --bg-elevated: #111827;
+  --bg-sunken: #080d1a;
+  --surface: rgb(17 24 39 / 0.62);
+  --surface-strong: #111827;
+  --line: #263244;
+  --line-strong: #334155;
+  --fg: #f9fafb;
+  --fg-muted: #9ca3af;
+  --fg-subtle: #8792a3;
+  --accent: #3b82f6;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-fg: #60a5fa;
+  --accent-2: #06b6d4;
+  --accent-2-fg: #22d3ee;
+  --ring: #60a5fa;
+  --grid-line: rgb(148 163 184 / 0.07);
+  --shadow-color: 224 71% 2%;
+  --glow: rgb(59 130 246 / 0.22);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-hover: var(--accent-solid-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-2: var(--accent-2);
+  --color-accent-2-fg: var(--accent-2-fg);
+  --color-ring: var(--ring);
+  --color-cat: var(--cat);
+  --color-cat-fg: var(--cat-fg);
+}
+
+@theme {
+  --font-sans:
+    'Geist Variable', 'Noto Sans Thai Variable', 'Noto Sans Myanmar', 'Noto Sans JP Variable', ui-sans-serif,
+    system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:
+    'Geist Mono Variable', 'Noto Sans Thai Variable', 'Noto Sans Myanmar', 'Noto Sans JP Variable', ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  --breakpoint-xs: 30rem;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  /* Hero entrance — CSS so it starts on first paint (no JS animation library needed) */
+  --animate-enter: enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-enter-lift: enter-lift 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* Text slides up from behind a mask (hero name / headline words) */
+  --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* Ambient (looping) animations — paused by .motion-paused */
+  --animate-gradient: gradient-pan 7s ease-in-out infinite alternate;
+  --animate-spin-slow: angle-spin 12s linear infinite;
+  --animate-caret: caret-blink 1.06s steps(1) infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0);
+    }
+  }
+  @keyframes drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(6%, 8%, 0) scale(1.12);
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  /* No opacity change: the portrait stays visible (it is the largest element on the page) */
+  @keyframes enter-lift {
+    from {
+      transform: translate3d(0, 12px, 0) scale(0.97);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 105%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes gradient-pan {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes angle-spin {
+    to {
+      --angle: 360deg;
+    }
+  }
+  @keyframes caret-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes ping-slow {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    80%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+}
+
+/* Animatable angle for rotating conic borders */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Category identities (skills + projects) */
+.cat-blue {
+  --cat: #3b82f6;
+  --cat-fg: #1d4ed8;
+}
+.cat-violet {
+  --cat: #8b5cf6;
+  --cat-fg: #6d28d9;
+}
+.cat-cyan {
+  --cat: #06b6d4;
+  --cat-fg: #0e7490;
+}
+.cat-emerald {
+  --cat: #10b981;
+  --cat-fg: #047857;
+}
+.cat-amber {
+  --cat: #f59e0b;
+  --cat-fg: #b45309;
+}
+.dark .cat-blue {
+  --cat-fg: #60a5fa;
+}
+.dark .cat-violet {
+  --cat-fg: #a78bfa;
+}
+.dark .cat-cyan {
+  --cat-fg: #22d3ee;
+}
+.dark .cat-emerald {
+  --cat-fg: #34d399;
+}
+.dark .cat-amber {
+  --cat-fg: #fbbf24;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  /* Smooth scrolling is applied in JS (utils/scroll.ts) so it can respect reduced-motion
+     and so route changes / deep links jump instantly. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 32%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* On-site "pause animations" control: freeze looping, decorative animations. */
+.motion-paused :is(.animate-float, .animate-drift, .animate-ping-slow, .animate-bounce, .animate-gradient, .animate-spin-slow, .animate-caret),
+.motion-paused :is(.border-conic, .text-gradient-flow)::after,
+.motion-paused .text-gradient-flow {
+  animation-play-state: paused !important;
+}
+
+/* Touch devices: keep the decorative background loops still (battery + low-end GPUs).
+   Typing, floating icons and every interaction still animate. */
+@media (pointer: coarse) {
+  .animate-drift,
+  .animate-gradient,
+  .text-gradient-flow,
+  .border-conic::after {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Theme switch: circular reveal (View Transitions API) — see providers/ThemeProvider.tsx */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Fallback cross-fade for browsers without view transitions */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease !important;
+}
+
+/* Page transitions (project card → case study) */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+html.motion-paused::view-transition-group(*),
+html.motion-paused::view-transition-old(*),
+html.motion-paused::view-transition-new(*) {
+  animation: none !important;
+}
+
+/* ------------------------------------------------------------------
+   Script-specific typography (Burmese, Thai, Japanese)
+   Unlayered so it overrides tight Latin-oriented utilities.
+   ------------------------------------------------------------------ */
+:lang(my) body {
+  line-height: 1.85;
+}
+:is(h1, h2, h3, h4, .display):lang(my) {
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+:is(p, li, dd, dt, span, a, button, label):lang(my) {
+  letter-spacing: 0;
+}
+:lang(th) body {
+  line-height: 1.75;
+}
+:is(h1, h2, h3, h4, .display):lang(th) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+:lang(ja) body {
+  line-break: strict;
+}
+:is(h1, h2, h3, h4, .display):lang(ja) {
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* ------------------------------------------------------------------
+   Components / utilities
+   ------------------------------------------------------------------ */
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Small uppercase label above lists and card sections */
+@utility label-caps {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--accent-fg) 10%, var(--accent-2-fg) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glass {
+  background-color: var(--surface);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility mask-fade-radial {
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+}
+
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-color) / 0.06),
+    0 8px 24px -12px hsl(var(--shadow-color) / 0.18);
+}
+
+@utility shadow-lift {
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-color) / 0.08),
+    0 24px 48px -20px hsl(var(--shadow-color) / 0.35);
+}
+
+/* Gradient hairline border (used on the profile frame and featured cards) */
+@utility border-gradient {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      140deg,
+      color-mix(in oklab, var(--accent) 80%, transparent),
+      transparent 40%,
+      transparent 60%,
+      color-mix(in oklab, var(--accent-2) 70%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+}
+
+/* Slowly drifting gradient text (headline accent) */
+@utility text-gradient-flow {
+  background-image: linear-gradient(
+    100deg,
+    var(--accent-fg) 0%,
+    var(--accent-2-fg) 35%,
+    var(--accent-fg) 70%,
+    var(--accent-2-fg) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-gradient);
+}
+
+/* Rotating conic hairline border (portrait frame, featured panels) */
+@utility border-conic {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--angle),
+      transparent 0deg,
+      color-mix(in oklab, var(--accent) 90%, transparent) 60deg,
+      transparent 130deg,
+      transparent 190deg,
+      color-mix(in oklab, var(--accent-2) 85%, transparent) 250deg,
+      transparent 320deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: var(--animate-spin-slow);
+    pointer-events: none;
+  }
+}
+
+/* Border that lights up under the cursor (JS sets --mx / --my, see trackSpotlight) */
+@utility border-glow {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in oklab, var(--cat, var(--accent)) 85%, transparent),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  &:hover::after,
+  &:focus-within::after {
+    opacity: 1;
+  }
+}
+
+/* Subtle 3D tilt — JS (useTilt) sets --rx / --ry; hovering lifts the card */
+@utility tilt-card {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  &:hover {
+    --lift: -4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      --lift: 0px;
+    }
+  }
+}
+
+/* Hero icons drift with the pointer (hero sets --nx / --ny in -1…1; each icon sets --depth) */
+@utility pointer-parallax {
+  translate: calc(var(--nx, 0) * var(--depth, 10) * 1px) calc(var(--ny, 0) * var(--depth, 10) * 1px);
+  transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  @media (prefers-reduced-motion: reduce) {
+    translate: none;
+  }
+}
+.motion-paused .pointer-parallax {
+  translate: none;
+}
+
+/* Scroll-into-view fade (see components/ui/Reveal.tsx) */
+@utility reveal {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
+    translate 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
+  &[data-revealed] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    translate: none;
+  }
+}
+
+/* Cursor-following spotlight on cards. JS sets --mx / --my. */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in oklab, var(--cat, var(--accent)) 13%, transparent),
+      transparent 42%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  &:hover::before,
+  &:focus-within::before {
+    opacity: 1;
+  }
+}
+
+/* Thin, theme-aware scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}

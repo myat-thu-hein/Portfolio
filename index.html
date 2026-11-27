@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Myat Thu Hein — Full-Stack Software Developer, UI/UX Designer &amp; IT Support Specialist</title>
+    <meta
+      name="description"
+      content="Portfolio of Myat Thu Hein, a third-year Computer Science student at Rangsit University seeking internships in Thailand in full-stack software development, UI/UX design and IT support."
+    />
+    <meta name="author" content="Myat Thu Hein" />
+    <meta
+      name="keywords"
+      content="Myat Thu Hein, portfolio, Computer Science, Rangsit University, internship Thailand, full-stack developer intern, software developer intern, UI/UX designer intern, IT support intern"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Theme colour (address bar) -->
+    <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Myat Thu Hein" />
+    <meta property="og:title" content="Myat Thu Hein — Computer Science Student & Aspiring IT Professional" />
+    <meta
+      property="og:description"
+      content="Third-year Computer Science student at Rangsit University. Open to internship opportunities in Thailand in full-stack software development, UI/UX design and IT support."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Myat Thu Hein — portfolio preview" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="th_TH" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="my_MM" />
+    <meta property="profile:first_name" content="Myat Thu" />
+    <meta property="profile:last_name" content="Hein" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Myat Thu Hein — Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Computer Science student at Rangsit University seeking internships in Thailand."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
+
+    <!-- Start downloading the hero portrait immediately (largest element on the page).
+         Must match personalInfo.photo in src/data/personalInfo.ts. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="/images/profile/profile-800.avif"
+      imagesrcset="/images/profile/profile-480.avif 480w, /images/profile/profile-800.avif 800w"
+      imagesizes="(min-width: 1024px) 384px, (min-width: 640px) 336px, 280px"
+      fetchpriority="high"
+    />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Myat Thu Hein",
+        "url": "__SITE_URL__/",
+        "image": "__SITE_URL__/og-image.jpg",
+        "jobTitle": "Computer Science Student",
+        "description": "Third-year Computer Science student seeking internships in full-stack software development, UI/UX design and IT support. Currently learning cloud computing.",
+        "email": "mailto:myatthuhein2883@gmail.com",
+        "address": { "@type": "PostalAddress", "addressCountry": "TH" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Rangsit University" },
+        "knowsAbout": ["Full-Stack Software Development", "UI/UX Design", "IT Support", "Networking"],
+        "sameAs": ["https://github.com/myat-thu-hein", "https://www.linkedin.com/in/myat-thu-hein"]
+      }
+    </script>
+
+    <!-- Apply saved theme + language before first paint (prevents a flash of the wrong theme) -->
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        try {
+          var theme = localStorage.getItem('mth-theme')
+          var dark = theme ? theme === 'dark' : true
+          root.classList.toggle('dark', dark)
+          root.style.colorScheme = dark ? 'dark' : 'light'
+          var lang = localStorage.getItem('mth-lang')
+          if (lang === 'en' || lang === 'my' || lang === 'th' || lang === 'ja') root.lang = lang
+        } catch (e) {
+          root.classList.add('dark')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif; color: #f9fafb; background: #0b1120">
+        <h1>Myat Thu Hein</h1>
+        <p>Third-year Computer Science student at Rangsit University, open to internship opportunities in Thailand.</p>
+        <p>
+          Email: <a style="color: #60a5fa" href="mailto:myatthuhein2883@gmail.com">myatthuhein2883@gmail.com</a> ·
+          <a style="color: #60a5fa" href="https://github.com/myat-thu-hein">GitHub</a> ·
+          <a style="color: #60a5fa" href="https://www.linkedin.com/in/myat-thu-hein">LinkedIn</a>
+        </p>
+        <p>Please enable JavaScript to view the full portfolio.</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Geist; src: url('../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: GeistMono; src: url('../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body { font-family: Geist, sans-serif; background: #0B1120; color: #F9FAFB; position: relative; overflow: hidden; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(148,163,184,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,.07) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 35% 40%, #000 30%, transparent 85%); }
+  .orb1 { position: absolute; left: -180px; top: -220px; width: 620px; height: 620px; border-radius: 50%; background: rgba(59,130,246,.28); filter: blur(120px); }
+  .orb2 { position: absolute; right: -160px; bottom: -260px; width: 560px; height: 560px; border-radius: 50%; background: rgba(6,182,212,.2); filter: blur(120px); }
+  .wrap { position: relative; display: flex; align-items: center; gap: 48px; height: 100%; padding: 0 80px; }
+  .text { flex: 1; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; border: 1px solid rgba(16,185,129,.35); background: rgba(16,185,129,.1); color: #6EE7B7; font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 5px rgba(16,185,129,.18); }
+  h1 { margin-top: 30px; font-size: 84px; line-height: 1; letter-spacing: -0.035em; font-weight: 700; text-transform: uppercase; }
+  .roles { margin-top: 22px; font-size: 22px; white-space: nowrap; color: #9CA3AF; font-weight: 500; }
+  .roles b { color: #06B6D4; font-weight: 700; margin: 0 10px; }
+  .uni { margin-top: 36px; display: flex; gap: 10px; }
+  .chip { padding: 10px 14px; border-radius: 14px; border: 1px solid #263244; background: rgba(17,24,39,.7); font-size: 17px; white-space: nowrap; color: #E5E7EB; }
+  .chip span { color: #60A5FA; font-family: GeistMono, monospace; margin-right: 8px; }
+  .photo { width: 330px; height: 412px; border-radius: 34px; padding: 8px; background: rgba(17,24,39,.6); border: 1px solid #263244; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); position: relative; }
+  .photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(140deg, #3B82F6, transparent 45%, transparent 60%, #06B6D4); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 27px; display: block; }
+  .url { position: absolute; left: 80px; bottom: 38px; font-family: GeistMono, monospace; font-size: 17px; color: #8792A3; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+  <div class="grid"></div><div class="orb1"></div><div class="orb2"></div>
+  <div class="wrap">
+    <div class="text">
+      <div class="badge"><span class="dot"></span>Open to internships in Thailand</div>
+      <h1>Myat Thu Hein</h1>
+      <p class="roles">Full-Stack Software Developer<b>·</b>UI/UX Designer<b>·</b>IT Support</p>
+      <div class="uni">
+        <div class="chip"><span>01</span>Rangsit University</div>
+        <div class="chip"><span>02</span>Computer Science · Year 3</div>
+        <div class="chip"><span>03</span>Class of 2028</div>
+      </div>
+    </div>
+    <div class="photo"><img src="../../public/images/profile/profile-800.jpg" alt="" /></div>
+  </div>
+  <p class="url">github.com/myat-thu-hein</p>
+</body>
+</html>
