@@ -150,7 +150,7 @@ export async function buildCvDocx(model) {
     for (const cert of model.certifications) {
       const parts = [run(cert.title, { bold: true, color: INK }), run(` — ${cert.issuer}`)]
       if (cert.credentialId) parts.push(run(` · Credential ID: ${cert.credentialId}`, { size: 19, color: MUTED }))
-      if (cert.credentialUrl) parts.push(run(' · ', { size: 19, color: MUTED }), link(cert.credentialUrl.replace(/^https?:\/\/(www\.)?/, ''), cert.credentialUrl, { size: 19 }))
+      if (cert.credentialUrl) parts.push(run(' · ', { size: 19, color: MUTED }), link('View credential', cert.credentialUrl, { size: 19, underline: {} }))
       children.push(new Paragraph({ spacing: { after: 20 }, children: parts }))
     }
   }

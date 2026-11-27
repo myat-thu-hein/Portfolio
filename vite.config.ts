@@ -1,8 +1,42 @@
+import { existsSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { certifications } from './src/data/certifications.ts'
 import { projects } from './src/data/projects.ts'
+import { publicAsset, publicSrcSet } from './src/utils/assets.ts'
+
+/**
+ * Stops the build with a clear message when a certification or project image in src/data
+ * points to a file that is not in /public (otherwise the live site shows a broken image).
+ */
+function checkImages(): Plugin {
+  return {
+    name: 'portfolio-check-images',
+    apply: 'build',
+    buildStart() {
+      const refs = [
+        ...certifications.flatMap((c) => (c.image ? [{ owner: `Certification "${c.title}"`, path: c.image }] : [])),
+        ...projects.flatMap((p) => [
+          ...(p.thumbnail ? [{ owner: `Project "${p.title}"`, path: p.thumbnail }] : []),
+          ...(p.thumbnailSrcSet ? publicSrcSet(p.thumbnailSrcSet).split(', ').map((e) => ({ owner: `Project "${p.title}"`, path: e.split(' ')[0] })) : []),
+        ]),
+      ]
+      const missing = refs.filter(({ path }) => {
+        const url = publicAsset(path)
+        return url.startsWith('/') && !url.startsWith('//') && !existsSync(fileURLToPath(new URL(`./public${decodeURI(url)}`, import.meta.url)))
+      })
+      if (missing.length) {
+        this.error(
+          'Image file not found in /public:\n' +
+            missing.map(({ owner, path }) => `  - ${owner}: "${path}" (expected public${publicAsset(path)})`).join('\n') +
+            '\nCheck the file name (it is case-sensitive on the server) and that the file is committed.',
+        )
+      }
+    },
+  }
+}
 
 /**
  * Injects the public site URL into index.html (canonical / Open Graph tags)
@@ -56,7 +90,7 @@ export default defineConfig(({ mode }) => {
   const siteUrl = env.VITE_SITE_URL || 'https://myat-thu-hein.vercel.app'
 
   return {
-    plugins: [react(), tailwindcss(), seo(siteUrl)],
+    plugins: [react(), tailwindcss(), seo(siteUrl), checkImages()],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },

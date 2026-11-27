@@ -148,7 +148,8 @@ const certificationsHtml = model.certifications
   .map((cert) => {
     const extra = [
       cert.credentialId && `Credential ID: ${esc(cert.credentialId)}`,
-      cert.credentialUrl && link(cert.credentialUrl),
+      // Credential pages have long random addresses, so the link is labelled instead of printed in full.
+      cert.credentialUrl && `<a class="credential" href="${esc(cert.credentialUrl)}">View credential</a>`,
     ].filter(Boolean)
     return `<li><strong>${esc(cert.title)}</strong> — ${esc(cert.issuer)}${extra.length ? `<span class="meta"> · ${extra.join(' · ')}</span>` : ''}</li>`
   })
@@ -201,6 +202,7 @@ const cvHtml = `<!doctype html>
   .detail { margin-top: 1.5px; font-size: 8.9pt; color: #374151; }
   .label { font-weight: 600; color: #111827; }
   .links span { white-space: nowrap; }
+  a.credential { color: #1e3a8a; text-decoration: underline; text-underline-offset: 1.5px; }
   .links span + span::before { content: '|'; margin: 0 6px; color: #9ca3af; }
 
   .skills > div { display: flex; gap: 6px; break-inside: avoid; }

@@ -84,6 +84,10 @@ If you ever add placeholders and want to share the site before replacing them, s
 
 Each card in `src/data/skills.ts` is one professional interest (Full-Stack Development, UI/UX Design, IT Support). The Cloud Computing card has `learning: true`, so it is drawn with a dashed border and a **Currently learning** label, never as experience. When you have used cloud services in a real project, remove `learning: true` (or move those skills into another card). There are no percentage bars.
 
+### Images (certificates, project screenshots)
+
+Put image files in `public/images/…` and reference them **without** `public` in the path: the file `public/images/certifications/UXDesign.webp` is written as `image: '/images/certifications/UXDesign.webp'`. Vite publishes the `public` folder at the root of the site. File names are case-sensitive on Vercel (`UXDesign.webp` ≠ `uxdesign.webp`). The build checks every certification and project image and stops with a clear message if a file is missing, so a broken image can't be deployed. WebP files around 900px wide keep the page fast (the six certificates are about 40 KB each).
+
 ### Projects
 
 `src/data/projects.ts` holds the projects (currently three). Their descriptions and technologies come from each repository's README. Each card shows the name, a short description, the technologies (the first 6, then "+N"), a **GitHub** button and a **Live Demo** button. A button only appears when its link is set.
@@ -110,7 +114,7 @@ The same command also writes **`public/cv/Myat-Thu-Hein-CV.docx`**, a Word versi
 | Education | `src/data/education.ts` + university / major / year in `personalInfo.ts` |
 | Projects | `src/data/projects.ts` |
 | Technical Skills | `src/data/skills.ts` (the `learning: true` card prints as "Currently learning") |
-| **Certifications** | `src/data/certifications.ts`: add one `{ title, issuer }` block per certification (optional `credentialId`, `credentialUrl`). Any number is supported; the section is left out while there are none. |
+| **Certifications** | `src/data/certifications.ts`: one `{ title, issuer, image, credentialUrl }` block per certification (`credentialId` optional). On the CV, `credentialUrl` becomes a clickable "View credential" link. |
 | **Languages** | `languages` in `src/data/personalInfo.ts`: `{ name: 'Thai', level: 'Conversational' }` (add, remove or reorder) |
 | Strengths | `src/data/strengths.ts` |
 

@@ -1,6 +1,7 @@
 import { Award, BadgeCheck, ExternalLink as ExternalLinkIcon } from 'lucide-react'
 import { useI18n } from '@/i18n/context'
 import type { Certification } from '@/types'
+import { publicAsset } from '@/utils/assets'
 import { cn } from '@/utils/cn'
 import { sectionIndex, visibleCertifications } from '@/utils/content'
 import { buttonStyles } from '../ui/buttonStyles'
@@ -29,7 +30,7 @@ function CertificationCard({ cert, wide }: { cert: Certification; wide: boolean 
         )}
       >
         {cert.image ? (
-          <img src={cert.image} alt={`${cert.title} — ${cert.issuer}`} loading="lazy" decoding="async" className="size-full object-cover" />
+          <img src={publicAsset(cert.image)} alt={`${cert.title} — ${cert.issuer}`} loading="lazy" decoding="async" className="size-full object-cover object-top" />
         ) : (
           <div aria-hidden className="absolute inset-0 grid place-items-center">
             <div className="bg-grid absolute inset-0" />

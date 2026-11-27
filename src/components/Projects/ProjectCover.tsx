@@ -1,6 +1,7 @@
 import { Cloud, GraduationCap, Server, Wifi } from 'lucide-react'
 import type { JSX } from 'react'
 import type { Project, ProjectCategory } from '@/types'
+import { publicAsset, publicSrcSet } from '@/utils/assets'
 import { cn } from '@/utils/cn'
 import { categoryTheme } from '@/utils/projects'
 
@@ -167,8 +168,8 @@ export function ProjectCover({ project, className, eager, sizes = '(min-width: 1
   if (project.thumbnail) {
     return (
       <img
-        src={project.thumbnail}
-        srcSet={project.thumbnailSrcSet}
+        src={publicAsset(project.thumbnail)}
+        srcSet={project.thumbnailSrcSet && publicSrcSet(project.thumbnailSrcSet)}
         sizes={project.thumbnailSrcSet ? sizes : undefined}
         width={640}
         height={400}
