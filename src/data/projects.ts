@@ -38,9 +38,7 @@ export const projects: Project[] = [
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Celery', 'Redis'],
     ...thumb('docchat'),
     links: {
-      // The GitHub repository is private, so visitors would get a 404 page. Make it public on GitHub
-      // (Settings → General → Danger Zone → Change visibility), then uncomment this line:
-      // github: 'https://github.com/myat-thu-hein/docchat',
+      github: 'https://github.com/myat-thu-hein/docchat',
       demo: 'https://docchat-phi-nine.vercel.app/',
     },
   },
