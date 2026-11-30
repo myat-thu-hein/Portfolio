@@ -100,7 +100,7 @@ const model = {
   },
   projects: real(projects).map((project) => ({
     title: project.title,
-    summary: en(project.summary),
+    summary: project.cvSummary ?? en(project.summary),
     technologies: project.technologies.join(', '),
     links: [project.links.github, project.links.demo].filter(Boolean).map((url) => ({ text: bare(url), url })),
   })),

@@ -76,6 +76,8 @@ export interface Project {
   title: string
   /** 1–2 sentence description shown on the card */
   summary: LocalizedString
+  /** Optional shorter, one-line description used on the CV (falls back to the English summary) */
+  cvSummary?: string
   /** First category is treated as the primary one (sets the accent colour) */
   categories: ProjectCategory[]
   technologies: string[]

@@ -5,6 +5,7 @@
 
    Fields
      title, summary        Name and a 1–2 sentence description ({ en, my, th, ja } or a plain string)
+     cvSummary             Optional one-line version used on the CV (keeps the CV on one page)
      technologies          Shown as tags (the first 6 are visible, the rest behind "+N")
      links.github/demo     Each button only appears when its link is set
      thumbnail             16:10 image in /public/images/projects (640px wide);
@@ -24,6 +25,26 @@ const thumb = (slug: string) => ({
 
 export const projects: Project[] = [
   {
+    slug: 'docchat',
+    title: 'DocChat',
+    summary: {
+      en: 'Chat with your documents and trust every answer. Upload PDFs, Word files and notes, ask questions in plain language, and get streamed AI answers that cite the exact page they came from.',
+      my: 'သင့်စာရွက်စာတမ်းများနှင့် စကားပြောပြီး အဖြေတိုင်းကို ယုံကြည်စိတ်ချနိုင်စေသော Application ဖြစ်ပါသည်။ PDF၊ Word ဖိုင်များနှင့် မှတ်စုများကို Upload လုပ်ကာ ရိုးရိုးစကားဖြင့် မေးခွန်းမေးပြီး ကိုးကားထားသော စာမျက်နှာကို တိကျစွာ ဖော်ပြသည့် AI အဖြေများကို Stream ဖြင့် ရယူနိုင်ပါသည်။',
+      th: 'แชทกับเอกสารของคุณและเชื่อถือได้ทุกคำตอบ อัปโหลดไฟล์ PDF, Word และโน้ต ถามคำถามด้วยภาษาธรรมดา แล้วรับคำตอบจาก AI แบบสตรีมที่อ้างอิงหน้าที่มาอย่างแม่นยำ',
+      ja: 'ドキュメントと対話し、すべての回答を確かめられるアプリ。PDF・Word ファイル・ノートをアップロードして普段の言葉で質問すると、AI が出典ページを明示した回答をストリーミングで返します。',
+    },
+    cvSummary: 'AI document chat: ask questions about PDFs, Word files and notes; answers cite the exact page.',
+    categories: ['fullstack'],
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Celery', 'Redis'],
+    ...thumb('docchat'),
+    links: {
+      // The GitHub repository is private, so visitors would get a 404 page. Make it public on GitHub
+      // (Settings → General → Danger Zone → Change visibility), then uncomment this line:
+      // github: 'https://github.com/myat-thu-hein/docchat',
+      demo: 'https://docchat-phi-nine.vercel.app/',
+    },
+  },
+  {
     slug: 'ai-interview-coach',
     title: 'AI Interview Coach',
     summary: {
@@ -32,6 +53,7 @@ export const projects: Project[] = [
       th: 'ฝึกสัมภาษณ์งานกับผู้สัมภาษณ์ AI ด้วยเสียงหรือข้อความ แล้วรับรายงานผลพร้อมคะแนนอย่างตรงไปตรงมา ที่ยกคำตอบของคุณมาอ้างอิงและมีตัวอย่างคำตอบที่ดีขึ้น',
       ja: 'AI 面接官と音声またはテキストで模擬面接を行い、自分の回答の引用と改善した回答例を含む、率直なスコア付きフィードバックレポートを受け取れます。',
     },
+    cvSummary: 'AI mock interviews by voice or text, with a scored feedback report and improved example answers.',
     categories: ['fullstack'],
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle ORM', 'Auth.js', 'Vercel AI SDK', 'Recharts'],
     ...thumb('ai-interview-coach'),
@@ -49,6 +71,7 @@ export const projects: Project[] = [
       th: 'มาร์เก็ตเพลสแบบหลายร้านค้าที่ผู้ซื้อบอกสิ่งที่ต้องการได้ด้วยคำพูดของตัวเอง ShopShare จะแปลงประโยคเป็นตัวกรอง ค้นหาจากทุกร้านพร้อมกัน และแสดงให้เห็นว่าระบบเข้าใจอะไร',
       ja: '買い物客が欲しいものを自分の言葉で伝えられるマルチベンダー型マーケットプレイス。ShopShare は文章をフィルターに変換し、すべてのストアを一度に検索して、理解した内容を表示します。',
     },
+    cvSummary: 'Multi-vendor marketplace where shoppers search in plain language; AI turns it into filters.',
     categories: ['fullstack'],
     technologies: ['Next.js', 'NestJS', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'pgvector', 'Prisma', 'Redis', 'Stripe'],
     ...thumb('shopshare'),
@@ -66,6 +89,7 @@ export const projects: Project[] = [
       th: 'ระบบขายหน้าร้าน (POS) และบริหารร้านอาหารแบบเรียลไทม์พร้อม AI ที่อธิบายผลได้ ทั้งการพยากรณ์ความต้องการ การคาดการณ์สินค้าหมดสต็อก คำแนะนำการสั่งซื้อ และการแนะนำเมนูเสริม',
       ja: '説明可能な AI を備えたリアルタイムの POS・飲食店管理システム。需要予測、在庫切れ予測、スマートな発注提案、追加注文のおすすめを提供します。',
     },
+    cvSummary: 'Real-time POS and restaurant system with explainable AI forecasting and reorder suggestions.',
     categories: ['fullstack'],
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'Server-Sent Events', 'Docker'],
     ...thumb('smartpos'),

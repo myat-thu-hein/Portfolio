@@ -4,7 +4,7 @@ A responsive portfolio for internship applications in Thailand, built with **Rea
 
 - Seven sections: Hero, About, Skills, Projects, Education, Certifications and Contact.
 - Professional interests: **Full-Stack Software Developer, UI/UX Designer and IT Support Specialist**, with **Cloud Computing shown as "currently learning"** (never as experience).
-- Three real projects (AI Interview Coach, ShopShare, SmartPOS), each with GitHub and Live Demo buttons, and six certifications (Google, Edureka, Cisco Networking Academy).
+- Four real projects (DocChat, AI Interview Coach, ShopShare, SmartPOS) with Live Demo and GitHub buttons, and six certifications (Google, Edureka, Cisco Networking Academy).
 - A one-page CV generated from the same data as the website (`npm run cv`), downloadable in one click.
 - Interactive touches: an animated hero with typing roles, 3D-tilt project cards and a <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> command palette. See [Interactive features](#interactive-features).
 - Four interface languages: **English, Burmese (မြန်မာ), Thai (ไทย) and Japanese (日本語)**.
@@ -90,7 +90,7 @@ Put image files in `public/images/…` and reference them **without** `public` i
 
 ### Projects
 
-`src/data/projects.ts` holds the projects (currently three). Their descriptions and technologies come from each repository's README. Each card shows the name, a short description, the technologies (the first 6, then "+N"), a **GitHub** button and a **Live Demo** button. A button only appears when its link is set.
+`src/data/projects.ts` holds the projects (currently four). Each can have a short one-line `cvSummary`, which the CV uses instead of the longer website description so the CV stays on one page. Their descriptions and technologies come from each repository's README. Each card shows the name, a short description, the technologies (the first 6, then "+N"), a **GitHub** button and a **Live Demo** button. A button only appears when its link is set.
 
 - **Thumbnails** are 16:10 screenshots from each repository's `docs/screenshots/`, saved as `public/images/projects/<slug>-640.webp` and `-1280.webp`. To replace one, save new files with the same names (or change the paths in `projects.ts`). Without a thumbnail, a cover is generated.
 - **Case studies (optional):** add a `caseStudy` object to a project (see `ProjectCaseStudy` in `src/types/index.ts`). That project then gets a **Case study** button and a page at `/projects/<slug>`, and is added to the sitemap.
