@@ -3,7 +3,7 @@
 
 const en = {
   meta: {
-    title: 'Myat Thu Hein — Full-Stack Software Developer, UI/UX Designer & IT Support Specialist',
+    title: 'Myat Thu Hein — Full-Stack Software Developer & UI/UX Designer',
     projectTitle: '{title} — Case Study · Myat Thu Hein',
     notFoundTitle: 'Page not found · Myat Thu Hein',
   },
@@ -27,7 +27,6 @@ const en = {
     about: 'About',
     skills: 'Skills',
     projects: 'Projects',
-    education: 'Education',
     certifications: 'Certifications',
     contact: 'Contact',
     downloadCv: 'Download CV',
@@ -38,7 +37,6 @@ const en = {
     interests: {
       fullstack: 'Full-Stack Software Developer',
       uiux: 'UI/UX Designer',
-      it: 'IT Support Specialist',
     },
     ctaProjects: 'Explore My Projects',
     ctaCv: 'Download My CV',
@@ -46,7 +44,6 @@ const en = {
     photoAlt: 'Portrait of Myat Thu Hein wearing a black suit and tie',
     scroll: 'Scroll to explore',
     rolesLabel: 'Roles',
-    learningLabel: 'Currently learning',
     facts: {
       graduation: 'Graduating {year}',
       location: 'Based in {location}',
@@ -60,11 +57,13 @@ const en = {
     fields: {
       name: 'Name',
       university: 'University',
-      major: 'Major',
       year: 'Academic Year',
       graduation: 'Graduation',
       location: 'Location',
-      interest: 'Career Interest',
+      degree: 'Degree',
+      seeking: 'Looking for',
+      availability: 'Internship availability',
+      languages: 'Languages',
     },
     values: {
       graduation: '{year} (expected)',
@@ -75,28 +74,24 @@ const en = {
   skills: {
     eyebrow: 'Skills',
     title: 'Skills',
-    subtitle: 'Technologies and practices I use across software development, design and IT support.',
+    subtitle: 'The technologies and practices I use to design and build full-stack web apps.',
     groups: {
       frontend: 'Frontend',
       backend: 'Backend',
       database: 'Databases',
       practices: 'Design practice',
-      tools: 'Tools',
-      support: 'Support & maintenance',
-      networking: 'Networking',
-      topics: 'Topics',
+      tools: 'Tools & deployment',
+      designTools: 'Design tools',
     },
-    learning: 'Currently learning',
+    sphereHint: 'Drag to rotate',
   },
   projects: {
     eyebrow: 'Projects',
     title: 'Selected Projects',
-    subtitle: 'A selection of my full-stack projects, each with its source code and a live demo.',
+    subtitle: 'Full-stack apps I have built and deployed, each with a live demo and its source code.',
     categories: {
       fullstack: 'Full-Stack',
       uiux: 'UI/UX Design',
-      cloud: 'Cloud & DevOps',
-      it: 'IT & Networking',
       academic: 'Academic',
     },
     technologies: 'Technologies',
@@ -104,6 +99,7 @@ const en = {
     github: 'GitHub',
     liveDemo: 'Live Demo',
     placeholder: 'Placeholder',
+    highlights: 'What I built',
   },
   caseStudy: {
     back: 'All projects',
@@ -143,24 +139,6 @@ const en = {
     notFoundTitle: 'Project not found',
     notFoundText: 'The project you are looking for does not exist or may have been renamed.',
   },
-  education: {
-    eyebrow: 'Education',
-    title: 'Education',
-    subtitle: 'My academic foundation in Computer Science.',
-    status: {
-      studying: 'Currently Studying',
-      completed: 'Completed',
-    },
-    degree: 'Degree',
-    statusLabel: 'Status',
-    year: 'Academic Year',
-    graduation: 'Expected Graduation',
-    progress: 'Degree progress',
-    yearN: 'Year {n}',
-    current: 'Current',
-    graduationMilestone: 'Graduation',
-    visitWebsite: 'University website',
-  },
   certifications: {
     eyebrow: 'Certifications',
     title: 'Certifications',
@@ -173,13 +151,13 @@ const en = {
   contact: {
     eyebrow: 'Contact',
     title: 'Let’s Connect and Build Something Great.',
-    description:
-      'I’m currently seeking internship opportunities in Thailand where I can apply my technical knowledge, contribute to meaningful projects, and develop my professional skills.',
+    description: 'I’m seeking a Full-Stack Developer internship and I’m available from June to September 2027. If you think I could contribute to your team, I’d love to hear from you.',
     methods: {
       email: 'Email',
       github: 'GitHub',
       linkedin: 'LinkedIn',
       location: 'Location',
+      phone: 'Phone',
     },
     copyEmail: 'Copy email address',
     copied: 'Copied',
@@ -251,7 +229,6 @@ const en = {
       about: 'Go to About',
       skills: 'Open Skills',
       projects: 'Browse Projects',
-      education: 'Go to Education',
       certifications: 'Go to Certifications',
       contact: 'Go to Contact',
       cv: 'Download CV',

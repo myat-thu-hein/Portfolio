@@ -1,4 +1,4 @@
-import { Cloud, GraduationCap, Server, Wifi } from 'lucide-react'
+import { GraduationCap } from 'lucide-react'
 import type { JSX } from 'react'
 import type { Project, ProjectCategory } from '@/types'
 import { publicAsset, publicSrcSet } from '@/utils/assets'
@@ -74,66 +74,6 @@ function UiUxArt() {
   )
 }
 
-function CloudArt() {
-  return (
-    <div className="absolute inset-0">
-      <svg aria-hidden viewBox="0 0 400 250" className="absolute inset-0 size-full" preserveAspectRatio="xMidYMid meet">
-        <g stroke="var(--cat)" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="4 5" fill="none">
-          <path d="M200 92 L110 170" />
-          <path d="M200 92 L200 178" />
-          <path d="M200 92 L290 170" />
-        </g>
-      </svg>
-      <div className="absolute left-1/2 top-[20%] grid size-16 -translate-x-1/2 place-items-center rounded-2xl border border-line bg-surface-strong text-cat-fg shadow-lift">
-        <Cloud aria-hidden className="size-8" />
-      </div>
-      {['left-[22%]', 'left-1/2', 'left-[78%]'].map((pos, i) => (
-        <div
-          key={pos}
-          className={cn(
-            'absolute top-[64%] w-[18%] -translate-x-1/2 rounded-xl border border-line bg-surface-strong p-2 shadow-soft',
-            pos,
-          )}
-        >
-          <div className="flex items-center gap-1.5">
-            <Server aria-hidden className="size-3 text-cat-fg" />
-            <Bar className={cn('flex-1', i === 1 && 'bg-cat/40')} />
-          </div>
-          <Bar className="mt-1.5 w-2/3" />
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function ItArt() {
-  return (
-    <div className="absolute inset-x-[12%] top-[18%] bottom-[14%] overflow-hidden rounded-xl border border-line bg-[#0a0f1c] shadow-lift">
-      <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
-        <span className="size-2 rounded-full bg-white/20" />
-        <span className="size-2 rounded-full bg-white/20" />
-        <span className="size-2 rounded-full bg-white/20" />
-      </div>
-      <div className="space-y-1.5 p-3 font-mono text-[0.625rem] leading-none text-slate-400">
-        <p>
-          <span className="text-emerald-400">$</span> ping 1.1.1.1
-        </p>
-        <p className="text-slate-400">64 bytes · time=12 ms</p>
-        <p>
-          <span className="text-emerald-400">$</span> nslookup example.com
-        </p>
-        <p className="text-slate-400">Address: 93.184.215.14</p>
-        <p>
-          <span className="text-emerald-400">$</span> <span className="inline-block h-2.5 w-1.5 translate-y-0.5 bg-emerald-400" />
-        </p>
-      </div>
-      <div className="absolute bottom-3 right-3 grid size-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-emerald-400">
-        <Wifi aria-hidden className="size-4" />
-      </div>
-    </div>
-  )
-}
-
 function AcademicArt() {
   return (
     <div className="absolute inset-0 grid place-items-center">
@@ -147,8 +87,6 @@ function AcademicArt() {
 const art: Record<ProjectCategory, () => JSX.Element> = {
   fullstack: FullStackArt,
   uiux: UiUxArt,
-  cloud: CloudArt,
-  it: ItArt,
   academic: AcademicArt,
 }
 

@@ -21,9 +21,13 @@ export function useProfile() {
   return {
     university: l(personalInfo.university),
     major: l(personalInfo.major),
+    degree: l(personalInfo.degree),
     academicYear: academicYearLabel(t, personalInfo.academicYear),
     location,
-    careerInterest: l(personalInfo.careerInterest),
+    seeking: l(personalInfo.seeking),
+    availability: l(personalInfo.internshipAvailability),
+    /** e.g. "Burmese (Native) · English (Intermediate) · Thai (Conversational)" */
+    languages: personalInfo.languages.map((lang) => `${l(lang.name)} (${l(lang.level)})`).join(' · '),
     /** e.g. "Graduating 2028" */
     graduatingIn: format(t.hero.facts.graduation, { year: graduationYear }),
     /** e.g. "2028 (expected)" */

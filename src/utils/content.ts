@@ -15,7 +15,7 @@ export const caseStudyProjects: CaseStudyProject[] = visibleProjects.filter((p):
 
 export const visibleCertifications: Certification[] = certifications.filter(keep)
 
-const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'education', 'certifications', 'contact'] as const
+const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'certifications', 'contact'] as const
 export type SectionId = (typeof SECTION_IDS)[number]
 
 /** Sections that actually render, in page order (empty optional sections are hidden).

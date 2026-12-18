@@ -3,7 +3,7 @@ import type { Dictionary } from './en'
 /* Japanese UI strings (日本語). */
 const ja: Dictionary = {
   meta: {
-    title: 'Myat Thu Hein — フルスタック開発者・UI/UXデザイナー・ITサポート',
+    title: 'Myat Thu Hein — フルスタック開発者・UI/UXデザイナー',
     projectTitle: '{title} — ケーススタディ · Myat Thu Hein',
     notFoundTitle: 'ページが見つかりません · Myat Thu Hein',
   },
@@ -27,7 +27,6 @@ const ja: Dictionary = {
     about: '自己紹介',
     skills: 'スキル',
     projects: 'プロジェクト',
-    education: '学歴',
     certifications: '資格',
     contact: 'お問い合わせ',
     downloadCv: '履歴書をダウンロード',
@@ -38,7 +37,6 @@ const ja: Dictionary = {
     interests: {
       fullstack: 'フルスタックソフトウェア開発者',
       uiux: 'UI/UXデザイナー',
-      it: 'ITサポートスペシャリスト',
     },
     ctaProjects: 'プロジェクトを見る',
     ctaCv: '履歴書をダウンロード',
@@ -46,7 +44,6 @@ const ja: Dictionary = {
     photoAlt: '黒いスーツとネクタイを着用した Myat Thu Hein のポートレート',
     scroll: 'スクロール',
     rolesLabel: '役割',
-    learningLabel: '現在学習中',
     facts: {
       graduation: '{year}年卒業予定',
       location: '{location}在住',
@@ -60,11 +57,13 @@ const ja: Dictionary = {
     fields: {
       name: '氏名',
       university: '大学',
-      major: '専攻',
       year: '学年',
       graduation: '卒業',
       location: '所在地',
-      interest: '希望分野',
+      degree: '学位',
+      seeking: '希望',
+      availability: 'インターン可能期間',
+      languages: '言語',
     },
     values: {
       graduation: '{year}年（予定）',
@@ -75,28 +74,24 @@ const ja: Dictionary = {
   skills: {
     eyebrow: 'スキル',
     title: 'スキル',
-    subtitle: 'ソフトウェア開発、デザイン、ITサポートで使っている技術と手法です。',
+    subtitle: 'フルスタックの Web アプリを設計・開発するために使っている技術と手法です。',
     groups: {
       frontend: 'フロントエンド',
       backend: 'バックエンド',
       database: 'データベース',
       practices: 'デザイン手法',
-      tools: 'ツール',
-      support: 'サポート・保守',
-      networking: 'ネットワーク',
-      topics: 'トピック',
+      tools: 'ツールとデプロイ',
+      designTools: 'デザインツール',
     },
-    learning: '現在学習中',
+    sphereHint: 'ドラッグで回転',
   },
   projects: {
     eyebrow: 'プロジェクト',
     title: '主なプロジェクト',
-    subtitle: 'ソースコードとライブデモを公開している、フルスタックのプロジェクトです。',
+    subtitle: '開発・デプロイしたフルスタックのアプリです。ライブデモとソースコードを公開しています。',
     categories: {
       fullstack: 'フルスタック',
       uiux: 'UI/UXデザイン',
-      cloud: 'クラウド & DevOps',
-      it: 'IT & ネットワーク',
       academic: '学業',
     },
     technologies: '使用技術',
@@ -104,6 +99,7 @@ const ja: Dictionary = {
     github: 'GitHub',
     liveDemo: 'デモ',
     placeholder: 'サンプル',
+    highlights: '開発内容',
   },
   caseStudy: {
     back: 'プロジェクト一覧',
@@ -143,24 +139,6 @@ const ja: Dictionary = {
     notFoundTitle: 'プロジェクトが見つかりません',
     notFoundText: 'お探しのプロジェクトは存在しないか、名前が変更された可能性があります。',
   },
-  education: {
-    eyebrow: '学歴',
-    title: '学歴',
-    subtitle: 'コンピュータサイエンスにおける学業の基盤。',
-    status: {
-      studying: '在学中',
-      completed: '卒業',
-    },
-    degree: '専攻',
-    statusLabel: '状況',
-    year: '学年',
-    graduation: '卒業予定',
-    progress: '学位取得までの進捗',
-    yearN: '{n}年次',
-    current: '現在',
-    graduationMilestone: '卒業',
-    visitWebsite: '大学のウェブサイト',
-  },
   certifications: {
     eyebrow: '資格',
     title: '資格・認定',
@@ -173,13 +151,13 @@ const ja: Dictionary = {
   contact: {
     eyebrow: 'お問い合わせ',
     title: 'つながり、一緒に素晴らしいものをつくりましょう。',
-    description:
-      '現在、技術的な知識を活かし、意義のあるプロジェクトに貢献しながら専門的なスキルを伸ばせる、タイでのインターンシップの機会を探しています。',
+    description: 'フルスタック開発者のインターンシップを探しています。2027年6月から9月まで参加可能です。チームに貢献できそうでしたら、ぜひご連絡ください。',
     methods: {
       email: 'メール',
       github: 'GitHub',
       linkedin: 'LinkedIn',
       location: '所在地',
+      phone: '電話',
     },
     copyEmail: 'メールアドレスをコピー',
     copied: 'コピーしました',
@@ -251,7 +229,6 @@ const ja: Dictionary = {
       about: '自己紹介へ移動',
       skills: 'スキルを開く',
       projects: 'プロジェクトを見る',
-      education: '学歴へ移動',
       certifications: '資格へ移動',
       contact: 'お問い合わせへ移動',
       cv: '履歴書をダウンロード',

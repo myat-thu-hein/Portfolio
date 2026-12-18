@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Copy, MapPin } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, MapPin, Phone } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import { personalInfo } from '@/data/personalInfo'
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
@@ -55,7 +55,7 @@ export function Contact() {
   const { copied, copy } = useCopyToClipboard()
   const glowRef = useRef<HTMLDivElement>(null)
   useParallax(glowRef, -0.12)
-  const { email, availability } = personalInfo
+  const { email, phone, availability } = personalInfo
 
   // Email first — the most direct way to reach you — then LinkedIn and GitHub.
   const order = ['email', 'linkedin', 'github'] as const
@@ -83,9 +83,17 @@ export function Contact() {
 
           <Reveal delay={0.05}>
             <ul className="space-y-3">
-              {links.map(({ key, icon: Icon, label, handle, href, external }) => {
+              {links.flatMap(({ key, icon: Icon, label, handle, href, external }) => {
                 const row = <MethodRow icon={<Icon aria-hidden className="size-[1.125rem]" />} label={label} value={handle} valueLang="en" linked />
-                return (
+                // The phone number sits right after the email address.
+                const phoneRow = key === 'email' && phone && (
+                  <li key="phone" className="flex">
+                    <a href={phone.href} className={cn(rowClass, 'hover:border-line-strong')}>
+                      <MethodRow icon={<Phone aria-hidden className="size-[1.125rem]" />} label={t.contact.methods.phone} value={phone.display} valueLang="en" linked />
+                    </a>
+                  </li>
+                )
+                return [
                   <li key={key} className="flex items-stretch gap-2">
                     {external ? (
                       <ExternalLink href={href} className={cn(rowClass, 'hover:border-line-strong')}>
@@ -107,8 +115,9 @@ export function Contact() {
                         {copied ? <Check aria-hidden className="size-4 text-emerald-500" /> : <Copy aria-hidden className="size-4" />}
                       </button>
                     )}
-                  </li>
-                )
+                  </li>,
+                  phoneRow,
+                ]
               })}
               <li className="flex">
                 <div className={rowClass}>

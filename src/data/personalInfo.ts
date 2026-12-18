@@ -1,5 +1,6 @@
 /* ==================================================================
    PERSONAL INFORMATION
+   Based on the CV in public/cv (Myat-Thu-Hein-Resume-FullStack.pdf).
    Edit this file to update your name, links, photo, CV and bio.
    Text fields accept either a plain string or { en, my, th, ja }.
    Missing translations fall back to English automatically.
@@ -12,18 +13,13 @@ export const personalInfo = {
   name: 'Myat Thu Hein',
   initials: 'MTH',
 
-  /** Professional interests (CV title, meta tags). The hero shows the translated
-      versions from the dictionaries (hero.interests) plus "Currently learning". */
-  roles: ['Full-Stack Software Developer', 'UI/UX Designer', 'IT Support Specialist'],
+  /** Professional focus (meta tags, typing animation in the hero) */
+  roles: ['Full-Stack Software Developer', 'UI/UX Designer'],
 
   /** Roles cycled by the typing animation in the hero */
-  typedRoles: ['Full-Stack Software Developer', 'UI/UX Designer', 'IT Support Specialist'],
+  typedRoles: ['Full-Stack Software Developer', 'UI/UX Designer'],
 
-  /** What you are studying right now (shown as "Currently learning", never as experience) */
-  currentlyLearning: { en: 'Cloud Computing', ja: 'クラウドコンピューティング' } satisfies LocalizedString,
-
-  /* Single source of truth for your academic facts — the hero, About, Education and
-     Contact sections all read these values. */
+  /* Academic facts — the hero card and the About section read these values. */
   university: { en: 'Rangsit University', th: 'มหาวิทยาลัยรังสิต', ja: 'ランシット大学' } satisfies LocalizedString,
   major: {
     en: 'Computer Science',
@@ -31,51 +27,57 @@ export const personalInfo = {
     th: 'วิทยาการคอมพิวเตอร์',
     ja: 'コンピュータサイエンス',
   } satisfies LocalizedString,
+  degree: {
+    en: 'B.Sc. Computer Science',
+    my: 'B.Sc. ကွန်ပျူတာသိပ္ပံ',
+    th: 'วท.บ. วิทยาการคอมพิวเตอร์',
+    ja: 'コンピュータサイエンス学士（B.Sc.）',
+  } satisfies LocalizedString,
   /** Current year of study (1 = first year). Shown as "Third Year", "ชั้นปีที่ 3", "3年生" … */
   academicYear: 3,
   expectedGraduation: 2028,
-  location: { en: 'Thailand', my: 'ထိုင်းနိုင်ငံ', th: 'ประเทศไทย', ja: 'タイ' } satisfies LocalizedString,
-  careerInterest: {
-    en: 'Software Development, UI/UX & IT Support Internships',
-    my: 'Software Development၊ UI/UX နှင့် IT Support Internship များ',
-    th: 'การฝึกงานด้านพัฒนาซอฟต์แวร์ UI/UX และไอทีซัพพอร์ต',
-    ja: 'ソフトウェア開発・UI/UX・ITサポートのインターンシップ',
+  location: {
+    en: 'Pathum Thani, Thailand',
+    my: 'Pathum Thani၊ ထိုင်းနိုင်ငံ',
+    th: 'ปทุมธานี ประเทศไทย',
+    ja: 'タイ・パトゥムターニー',
   } satisfies LocalizedString,
 
-  /**
-   * Languages you speak (shown in the CV's Languages section).
-   * Add, remove or reorder entries; `level` is free text such as Native,
-   * Fluent, Intermediate, Conversational, Basic or JLPT N4.
-   */
+  /** What you are looking for (About section) */
+  seeking: {
+    en: 'Full-Stack Developer internship',
+    my: 'Full-Stack Developer Internship',
+    th: 'ฝึกงานตำแหน่ง Full-Stack Developer',
+    ja: 'フルスタック開発者のインターンシップ',
+  } satisfies LocalizedString,
+
+  /** Internship availability from the CV (hero badge, About) */
+  internshipAvailability: {
+    en: 'June – September 2027 (4 months)',
+    my: '၂၀၂၇ ဇွန် – စက်တင်ဘာ (၄ လ)',
+    th: 'มิถุนายน – กันยายน 2027 (4 เดือน)',
+    ja: '2027年6月〜9月（4か月）',
+  } satisfies LocalizedString,
+
+  /** Languages you speak (About section). Add, remove or reorder entries. */
   languages: [
-    { name: 'Burmese', level: 'Native' },
-    { name: 'English', level: 'Intermediate' },
-    { name: 'Thai', level: 'Conversational' },
-    { name: 'Japanese', level: 'Conversational' },
+    { name: { en: 'Burmese', my: 'မြန်မာ', th: 'พม่า', ja: 'ビルマ語' }, level: { en: 'Native', my: 'မိခင်ဘာသာ', th: 'ภาษาแม่', ja: 'ネイティブ' } },
+    { name: { en: 'English', my: 'အင်္ဂလိပ်', th: 'อังกฤษ', ja: '英語' }, level: { en: 'Intermediate', my: 'အလယ်အလတ်', th: 'ระดับกลาง', ja: '中級' } },
+    { name: { en: 'Thai', my: 'ထိုင်း', th: 'ไทย', ja: 'タイ語' }, level: { en: 'Conversational', my: 'စကားပြောဆိုနိုင်', th: 'สื่อสารได้', ja: '日常会話' } },
   ] satisfies LanguageSkill[],
 
   email: 'myatthuhein2883@gmail.com',
+  /** Shown in the Contact section as a tap-to-call link. Delete this line to hide it. */
+  phone: { display: '+66 92 670 7832', href: 'tel:+66926707832' },
   social: {
     github: { url: 'https://github.com/myat-thu-hein', handle: 'myat-thu-hein' },
     linkedin: { url: 'https://www.linkedin.com/in/myat-thu-hein', handle: 'in/myat-thu-hein' },
   },
 
-  /**
-   * CV (PDF). `npm run cv` regenerates public/cv/Myat-Thu-Hein-CV.pdf from the data in
-   * src/data (this file, skills, projects, education, strengths, certifications), so
-   * the CV and the website never disagree. To use your own PDF instead, put it in
-   * /public/cv and update the path + file name here.
-   */
+  /** Your CV (PDF in /public/cv). To update it, replace the file and keep the name, or change both values. */
   cv: {
-    url: '/cv/Myat-Thu-Hein-CV.pdf',
-    fileName: 'Myat-Thu-Hein-CV.pdf',
-    /** Show your photo in the CV header (common in Thailand; set false for a text-only CV) */
-    includePhoto: true,
-    /** Your live portfolio address, printed on the CV (leave empty until the site is deployed) */
-    portfolioUrl: '',
-    /** Profile paragraph at the top of the generated CV (English) */
-    summary:
-      'Third-year Computer Science student at Rangsit University seeking an internship in full-stack software development, UI/UX design or IT support. I enjoy turning ideas into practical, user-friendly solutions and am currently learning cloud computing.',
+    url: '/cv/Myat-Thu-Hein-Resume-FullStack.pdf',
+    fileName: 'Myat-Thu-Hein-Resume-FullStack.pdf',
   },
 
   /**
@@ -93,17 +95,17 @@ export const personalInfo = {
       jpg: `${photoDir}/profile-480.jpg 480w, ${photoDir}/profile-800.jpg 800w`,
     },
     /** Rendered width of the portrait at each breakpoint (must match the preload in index.html) */
-    sizes: '(min-width: 1024px) 384px, (min-width: 640px) 336px, 280px',
+    sizes: '(min-width: 1280px) 384px, (min-width: 1024px) 328px, (min-width: 640px) 336px, 280px',
   },
 
   availability: {
-    /** Set to false to hide the "open to internships" badge */
+    /** Set to false to hide the availability badge in the hero */
     open: true,
     text: {
-      en: 'Open to internship opportunities in Thailand',
-      my: 'ထိုင်းနိုင်ငံရှိ Internship အခွင့်အလမ်းများအတွက် အဆင်သင့်ဖြစ်ပါသည်',
-      th: 'พร้อมรับโอกาสฝึกงานในประเทศไทย',
-      ja: 'タイでのインターンシップ先を探しています',
+      en: 'Available for internships · June – September 2027',
+      my: 'Internship အတွက် အဆင်သင့် · ၂၀၂၇ ဇွန် – စက်တင်ဘာ',
+      th: 'พร้อมฝึกงาน · มิถุนายน – กันยายน 2027',
+      ja: 'インターンシップ受付中 · 2027年6月〜9月',
     } satisfies LocalizedString,
   },
 
@@ -121,32 +123,40 @@ export const personalInfo = {
       ja: 'より良い解決策をデザインする。',
     },
     {
-      en: 'Connecting Technology.',
-      my: 'နည်းပညာကို ချိတ်ဆက်ခြင်း။',
-      th: 'เชื่อมโยงเทคโนโลยี',
-      ja: 'テクノロジーをつなぐ。',
+      en: 'Shipping Full-Stack Apps.',
+      my: 'Full-Stack App များကို တည်ဆောက်ပြီး ထုတ်ပေးခြင်း။',
+      th: 'สร้างและส่งมอบแอปแบบ Full-Stack',
+      ja: 'フルスタックのアプリを届ける。',
     },
   ] satisfies LocalizedString[],
 
+  /** Hero introduction (from the CV profile) */
   intro: {
-    en: "I'm a third-year Computer Science student at Rangsit University who enjoys turning ideas into practical, user-friendly solutions, from writing code and designing interfaces to keeping systems running smoothly.",
-    my: 'Rangsit University တွင် ကွန်ပျူတာသိပ္ပံ ဘာသာရပ်ကို တတိယနှစ် သင်ယူနေသူ ဖြစ်ပါသည်။ Code ရေးခြင်းနှင့် Interface ဒီဇိုင်းဆွဲခြင်းမှသည် စနစ်များ ချောမွေ့စွာ လည်ပတ်စေခြင်းအထိ စိတ်ကူးများကို လက်တွေ့အသုံးဝင်ပြီး အသုံးပြုရလွယ်ကူသော ဖြေရှင်းချက်များအဖြစ် ပြောင်းလဲရခြင်းကို နှစ်သက်ပါသည်။',
-    th: 'นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยรังสิต ที่ชอบเปลี่ยนไอเดียให้เป็นโซลูชันที่ใช้งานได้จริงและใช้งานง่าย ตั้งแต่การเขียนโค้ดและการออกแบบอินเทอร์เฟซ ไปจนถึงการดูแลให้ระบบทำงานได้อย่างราบรื่น',
-    ja: 'ランシット大学でコンピュータサイエンスを専攻する3年生です。コードを書くこと、インターフェースをデザインすること、そしてシステムを安定して動かすことまで、アイデアを実用的で使いやすいソリューションに変えることが好きです。',
+    en: "I'm a third-year Computer Science student at Rangsit University. I build and deploy full-stack web apps with Next.js, React, TypeScript, NestJS, FastAPI and PostgreSQL, including real-time updates, authentication, payments, caching and AI features.",
+    my: 'Rangsit University တွင် ကွန်ပျူတာသိပ္ပံ တတိယနှစ် ကျောင်းသား ဖြစ်ပါသည်။ Next.js၊ React၊ TypeScript၊ NestJS၊ FastAPI နှင့် PostgreSQL တို့ဖြင့် Real-time Update၊ Authentication၊ Payment၊ Caching နှင့် AI Feature များ ပါဝင်သော Full-Stack Web App များကို တည်ဆောက်ပြီး Deploy လုပ်ပါသည်။',
+    th: 'นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยรังสิต สร้างและ deploy เว็บแอปแบบ Full-Stack ด้วย Next.js, React, TypeScript, NestJS, FastAPI และ PostgreSQL ทั้งการอัปเดตแบบเรียลไทม์ การยืนยันตัวตน การชำระเงิน การแคช และฟีเจอร์ AI',
+    ja: 'ランシット大学コンピュータサイエンス専攻の3年生です。Next.js、React、TypeScript、NestJS、FastAPI、PostgreSQL を使い、リアルタイム更新、認証、決済、キャッシュ、AI 機能を備えたフルスタックの Web アプリを開発・デプロイしています。',
   } satisfies LocalizedString,
 
+  /** About section (from the CV profile, projects and certifications) */
   bio: [
     {
-      en: "I'm Myat Thu Hein, a third-year Computer Science student at Rangsit University, expected to graduate in 2028. My professional interests are full-stack software development, UI/UX design and IT support, and I'm currently learning cloud computing.",
-      my: 'Myat Thu Hein ဖြစ်ပါသည်။ Rangsit University တွင် ကွန်ပျူတာသိပ္ပံ ဘာသာရပ်ကို တတိယနှစ် သင်ယူနေပြီး ၂၀၂၈ ခုနှစ်တွင် ဘွဲ့ရရန် မျှော်မှန်းထားပါသည်။ Full-Stack ဆော့ဖ်ဝဲဖွံ့ဖြိုးရေး၊ UI/UX ဒီဇိုင်းနှင့် IT ပံ့ပိုးမှုတို့ကို စိတ်ဝင်စားပြီး လက်ရှိတွင် Cloud Computing ကို လေ့လာနေပါသည်။',
-      th: 'Myat Thu Hein นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยรังสิต คาดว่าจะสำเร็จการศึกษาในปี 2028 สนใจด้านการพัฒนาซอฟต์แวร์แบบ Full-Stack การออกแบบ UI/UX และไอทีซัพพอร์ต และขณะนี้กำลังเรียนรู้ Cloud Computing',
-      ja: 'Myat Thu Hein です。ランシット大学コンピュータサイエンス専攻の3年生で、2028年に卒業予定です。フルスタックのソフトウェア開発、UI/UXデザイン、ITサポートに関心があり、現在はクラウドコンピューティングを学んでいます。',
+      en: "I'm Myat Thu Hein, a third-year Computer Science student at Rangsit University, seeking a Full-Stack Developer internship.",
+      my: 'Myat Thu Hein ဖြစ်ပါသည်။ Rangsit University တွင် ကွန်ပျူတာသိပ္ပံ တတိယနှစ် ကျောင်းသားဖြစ်ပြီး Full-Stack Developer Internship ကို ရှာဖွေနေပါသည်။',
+      th: 'Myat Thu Hein นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยรังสิต กำลังมองหาโอกาสฝึกงานตำแหน่ง Full-Stack Developer',
+      ja: 'Myat Thu Hein です。ランシット大学コンピュータサイエンス専攻の3年生で、フルスタック開発者のインターンシップを探しています。',
     },
     {
-      en: "I enjoy building applications, designing interfaces that are easy to use and solving hardware and software problems. I'm looking for an internship where I can apply what I've learned, gain practical industry experience and contribute to real projects.",
-      my: 'Application များ တည်ဆောက်ခြင်း၊ အသုံးပြုရလွယ်ကူသော Interface များ ဒီဇိုင်းဆွဲခြင်းနှင့် Hardware၊ Software ပြဿနာများကို ဖြေရှင်းခြင်းတို့ကို နှစ်သက်ပါသည်။ သင်ယူထားသည်များကို လက်တွေ့အသုံးချနိုင်မည့်၊ လုပ်ငန်းခွင် အတွေ့အကြုံ ရရှိနိုင်မည့်နှင့် လက်တွေ့ ပရောဂျက်များတွင် ပါဝင်ကူညီနိုင်မည့် Internship အခွင့်အလမ်းကို ရှာဖွေနေပါသည်။',
-      th: 'ชอบสร้างแอปพลิเคชัน ออกแบบส่วนติดต่อผู้ใช้ที่ใช้งานง่าย และแก้ไขปัญหาด้านฮาร์ดแวร์และซอฟต์แวร์ กำลังมองหาโอกาสฝึกงานที่จะได้นำความรู้ไปใช้ สั่งสมประสบการณ์จริงในอุตสาหกรรม และมีส่วนร่วมในโปรเจกต์จริง',
-      ja: 'アプリケーションの開発、使いやすいインターフェースのデザイン、ハードウェアやソフトウェアの問題解決が好きです。学んだことを実践に活かし、業界での実務経験を積みながら、実際のプロジェクトに貢献できるインターンシップを探しています。',
+      en: 'I build full-stack web apps with Next.js, NestJS, FastAPI and PostgreSQL: a real-time point of sale system, an AI-powered multi-vendor marketplace, an AI interview coach and a document Q&A app. I have completed the IBM Full Stack Software Developer and Google UX Design professional certificates.',
+      my: 'Next.js၊ NestJS၊ FastAPI နှင့် PostgreSQL တို့ဖြင့် Real-time POS စနစ်၊ AI ပါဝင်သော ဆိုင်ပေါင်းစုံ Marketplace၊ AI Interview Coach နှင့် စာရွက်စာတမ်း Q&A App စသည့် Full-Stack Web App များကို တည်ဆောက်ထားပါသည်။ IBM Full Stack Software Developer နှင့် Google UX Design Professional Certificate များကို ရရှိထားပါသည်။',
+      th: 'สร้างเว็บแอปแบบ Full-Stack ด้วย Next.js, NestJS, FastAPI และ PostgreSQL ได้แก่ ระบบขายหน้าร้านแบบเรียลไทม์ มาร์เก็ตเพลสหลายร้านค้าที่ขับเคลื่อนด้วย AI โค้ชสัมภาษณ์งานด้วย AI และแอปถาม-ตอบจากเอกสาร และสำเร็จหลักสูตร IBM Full Stack Software Developer และ Google UX Design Professional Certificate',
+      ja: 'Next.js、NestJS、FastAPI、PostgreSQL を使って、リアルタイム POS システム、AI を活用したマルチベンダー型マーケットプレイス、AI 面接コーチ、ドキュメント Q&A アプリといったフルスタックの Web アプリを開発してきました。IBM Full Stack Software Developer と Google UX Design のプロフェッショナル認定を取得しています。',
+    },
+    {
+      en: "I'm available for an internship from June to September 2027 (4 months).",
+      my: '၂၀၂၇ ခုနှစ် ဇွန်လမှ စက်တင်ဘာလအထိ (၄ လ) Internship အတွက် အဆင်သင့်ဖြစ်ပါသည်။',
+      th: 'พร้อมฝึกงานตั้งแต่เดือนมิถุนายนถึงกันยายน 2027 (4 เดือน)',
+      ja: '2027年6月から9月まで（4か月間）インターンシップが可能です。',
     },
   ] satisfies LocalizedString[],
 }

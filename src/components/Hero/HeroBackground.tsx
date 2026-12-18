@@ -1,12 +1,11 @@
-import { useRef, type RefObject } from 'react'
+import { useRef } from 'react'
 import { useParallax } from '@/hooks/useParallax'
-import { ParticleNetwork, type PointerState } from './ParticleNetwork'
 
 /**
  * Hero backdrop: fine grid, a brighter grid "lit" around the pointer (CSS vars --hx/--hy
- * set by the hero), two drifting colour fields with gentle parallax, and the particle network.
+ * set by the hero) and two drifting colour fields with gentle parallax. The 3D scene sits on top.
  */
-export function HeroBackground({ pointer }: { pointer: RefObject<PointerState> }) {
+export function HeroBackground() {
   const glows = useRef<HTMLDivElement>(null)
   const grid = useRef<HTMLDivElement>(null)
   useParallax(glows, 0.25)
@@ -32,7 +31,6 @@ export function HeroBackground({ pointer }: { pointer: RefObject<PointerState> }
           style={{ animationDelay: '-9s', animationDirection: 'alternate-reverse' }}
         />
       </div>
-      <ParticleNetwork pointer={pointer} />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-bg" />
     </div>
   )

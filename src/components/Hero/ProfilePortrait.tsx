@@ -1,5 +1,5 @@
 import { CalendarClock, GraduationCap, MapPin } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, RefObject } from 'react'
 import { personalInfo } from '@/data/personalInfo'
 import { useProfile } from '@/hooks/useProfile'
 import { useI18n } from '@/i18n/context'
@@ -22,18 +22,25 @@ const chips: FloatingChip[] = [
   { name: 'React', className: 'grid -left-5 top-[12%] sm:-left-8', delay: '0s', depth: 18 },
   { name: 'TypeScript', className: 'hidden sm:grid -left-3 top-[46%] sm:-left-12', delay: '-2.5s', depth: 10 },
   { name: 'Figma', className: 'grid -left-4 bottom-[22%] sm:-left-7', delay: '-5s', depth: 24 },
-  { name: 'Python', className: 'grid -right-5 top-[8%] sm:-right-8', delay: '-1.2s', depth: 14 },
+  { name: 'Next.js', className: 'grid -right-5 top-[8%] sm:-right-8', delay: '-1.2s', depth: 14 },
   { name: 'PostgreSQL', className: 'hidden sm:grid -right-3 top-[40%] sm:-right-11', delay: '-3.8s', depth: 22 },
-  { name: 'Linux', className: 'grid -right-4 bottom-[26%] sm:-right-7', delay: '-6.2s', depth: 12 },
+  { name: 'NestJS', className: 'grid -right-4 bottom-[26%] sm:-right-7', delay: '-6.2s', depth: 12 },
 ]
 
-export function ProfilePortrait() {
+interface ProfilePortraitProps {
+  /** The photo frame; the hero's 3D tokens orbit around it */
+  frameRef?: RefObject<HTMLDivElement | null>
+  /** 2D floating icons, shown only when the 3D layer is not available */
+  showChips?: boolean
+}
+
+export function ProfilePortrait({ frameRef, showChips = true }: ProfilePortraitProps) {
   const { t } = useI18n()
   const profile = useProfile()
   const { photo } = personalInfo
 
   return (
-    <div className="relative mx-auto w-full max-w-[17.5rem] sm:max-w-[21rem] lg:max-w-[24rem]">
+    <div className="relative mx-auto w-full max-w-[17.5rem] sm:max-w-[21rem] lg:max-w-[20.5rem] xl:max-w-[24rem]">
       {/* Soft glow */}
       <div
         aria-hidden
@@ -41,7 +48,7 @@ export function ProfilePortrait() {
       />
 
       {/* Frame */}
-      <div className="border-conic glass rounded-[2rem] border border-line/60 p-2 shadow-lift">
+      <div ref={frameRef} className="border-conic glass rounded-[2rem] border border-line/60 p-2 shadow-lift">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-[#28272d]">
           {/* Largest element on the page: high priority, not lazy, decoded normally. Preloaded in index.html. */}
           <picture>
@@ -88,8 +95,8 @@ export function ProfilePortrait() {
         </div>
       </div>
 
-      {/* Floating technology icons (decorative) */}
-      {chips.map((chip) => (
+      {/* Floating technology icons (decorative; replaced by the 3D tokens once they load) */}
+      {showChips && chips.map((chip) => (
         <span
           key={chip.name}
           aria-hidden

@@ -3,7 +3,7 @@ import type { Dictionary } from './en'
 /* Thai UI strings (ภาษาไทย). Written without gendered particles (ครับ/ค่ะ). */
 const th: Dictionary = {
   meta: {
-    title: 'Myat Thu Hein — นักพัฒนาซอฟต์แวร์ Full-Stack, นักออกแบบ UI/UX และผู้เชี่ยวชาญไอทีซัพพอร์ต',
+    title: 'Myat Thu Hein — นักพัฒนาซอฟต์แวร์ Full-Stack และนักออกแบบ UI/UX',
     projectTitle: '{title} — กรณีศึกษา · Myat Thu Hein',
     notFoundTitle: 'ไม่พบหน้า · Myat Thu Hein',
   },
@@ -27,7 +27,6 @@ const th: Dictionary = {
     about: 'เกี่ยวกับ',
     skills: 'ทักษะ',
     projects: 'ผลงาน',
-    education: 'การศึกษา',
     certifications: 'ใบรับรอง',
     contact: 'ติดต่อ',
     downloadCv: 'ดาวน์โหลด CV',
@@ -38,7 +37,6 @@ const th: Dictionary = {
     interests: {
       fullstack: 'นักพัฒนาซอฟต์แวร์ Full-Stack',
       uiux: 'นักออกแบบ UI/UX',
-      it: 'ผู้เชี่ยวชาญไอทีซัพพอร์ต',
     },
     ctaProjects: 'ดูผลงาน',
     ctaCv: 'ดาวน์โหลด CV',
@@ -46,7 +44,6 @@ const th: Dictionary = {
     photoAlt: 'ภาพถ่ายของ Myat Thu Hein ในชุดสูทสีดำและเนกไท',
     scroll: 'เลื่อนเพื่อดูเพิ่มเติม',
     rolesLabel: 'บทบาท',
-    learningLabel: 'กำลังเรียนรู้',
     facts: {
       graduation: 'สำเร็จการศึกษาปี {year}',
       location: 'อาศัยอยู่ใน{location}',
@@ -60,11 +57,13 @@ const th: Dictionary = {
     fields: {
       name: 'ชื่อ',
       university: 'มหาวิทยาลัย',
-      major: 'สาขาวิชา',
       year: 'ชั้นปี',
       graduation: 'สำเร็จการศึกษา',
       location: 'ที่อยู่',
-      interest: 'ความสนใจด้านอาชีพ',
+      degree: 'ปริญญา',
+      seeking: 'กำลังมองหา',
+      availability: 'ช่วงเวลาที่พร้อมฝึกงาน',
+      languages: 'ภาษา',
     },
     values: {
       graduation: '{year} (คาดการณ์)',
@@ -75,28 +74,24 @@ const th: Dictionary = {
   skills: {
     eyebrow: 'ทักษะ',
     title: 'ทักษะ',
-    subtitle: 'เทคโนโลยีและแนวปฏิบัติที่ใช้ในการพัฒนาซอฟต์แวร์ การออกแบบ และไอทีซัพพอร์ต',
+    subtitle: 'เทคโนโลยีและแนวปฏิบัติที่ใช้ในการออกแบบและสร้างเว็บแอปแบบ Full-Stack',
     groups: {
       frontend: 'Frontend',
       backend: 'Backend',
       database: 'ฐานข้อมูล',
       practices: 'กระบวนการออกแบบ',
-      tools: 'เครื่องมือ',
-      support: 'การสนับสนุนและบำรุงรักษา',
-      networking: 'ระบบเครือข่าย',
-      topics: 'หัวข้อ',
+      tools: 'เครื่องมือและการ Deploy',
+      designTools: 'เครื่องมือออกแบบ',
     },
-    learning: 'กำลังเรียนรู้',
+    sphereHint: 'ลากเพื่อหมุน',
   },
   projects: {
     eyebrow: 'ผลงาน',
     title: 'ผลงานที่คัดสรร',
-    subtitle: 'โปรเจกต์ Full-Stack ที่คัดสรรมา พร้อมซอร์สโค้ดและเดโมที่ใช้งานได้จริง',
+    subtitle: 'เว็บแอปแบบ Full-Stack ที่สร้างและ deploy แล้ว พร้อมเดโมและซอร์สโค้ด',
     categories: {
       fullstack: 'Full-Stack',
       uiux: 'UI/UX',
-      cloud: 'คลาวด์และ DevOps',
-      it: 'ไอทีและเครือข่าย',
       academic: 'งานวิชาการ',
     },
     technologies: 'เทคโนโลยี',
@@ -104,6 +99,7 @@ const th: Dictionary = {
     github: 'GitHub',
     liveDemo: 'ตัวอย่างใช้งานจริง',
     placeholder: 'ตัวอย่างชั่วคราว',
+    highlights: 'สิ่งที่สร้าง',
   },
   caseStudy: {
     back: 'ผลงานทั้งหมด',
@@ -142,24 +138,6 @@ const th: Dictionary = {
     notFoundTitle: 'ไม่พบโปรเจกต์',
     notFoundText: 'ไม่พบโปรเจกต์ที่ค้นหา หรืออาจมีการเปลี่ยนชื่อแล้ว',
   },
-  education: {
-    eyebrow: 'การศึกษา',
-    title: 'การศึกษา',
-    subtitle: 'พื้นฐานทางวิชาการด้านวิทยาการคอมพิวเตอร์',
-    status: {
-      studying: 'กำลังศึกษา',
-      completed: 'สำเร็จการศึกษา',
-    },
-    degree: 'สาขา',
-    statusLabel: 'สถานะ',
-    year: 'ชั้นปี',
-    graduation: 'คาดว่าจะสำเร็จการศึกษา',
-    progress: 'ความคืบหน้าของหลักสูตร',
-    yearN: 'ปี {n}',
-    current: 'ปัจจุบัน',
-    graduationMilestone: 'สำเร็จการศึกษา',
-    visitWebsite: 'เว็บไซต์มหาวิทยาลัย',
-  },
   certifications: {
     eyebrow: 'ใบรับรอง',
     title: 'ใบรับรอง',
@@ -172,13 +150,13 @@ const th: Dictionary = {
   contact: {
     eyebrow: 'ติดต่อ',
     title: 'มาเชื่อมต่อและสร้างสิ่งที่ยอดเยี่ยมไปด้วยกัน',
-    description:
-      'ขณะนี้กำลังมองหาโอกาสฝึกงานในประเทศไทย เพื่อนำความรู้ทางเทคนิคไปใช้ มีส่วนร่วมในโปรเจกต์ที่มีความหมาย และพัฒนาทักษะทางวิชาชีพ',
+    description: 'กำลังมองหาโอกาสฝึกงานตำแหน่ง Full-Stack Developer และพร้อมฝึกงานตั้งแต่เดือนมิถุนายนถึงกันยายน 2027 หากคิดว่าสามารถช่วยทีมของคุณได้ ยินดีรับฟังเสมอ',
     methods: {
       email: 'อีเมล',
       github: 'GitHub',
       linkedin: 'LinkedIn',
       location: 'ที่อยู่',
+      phone: 'โทรศัพท์',
     },
     copyEmail: 'คัดลอกอีเมล',
     copied: 'คัดลอกแล้ว',
@@ -250,7 +228,6 @@ const th: Dictionary = {
       about: 'ไปที่เกี่ยวกับ',
       skills: 'เปิดทักษะ',
       projects: 'ดูผลงาน',
-      education: 'ไปที่การศึกษา',
       certifications: 'ไปที่ใบรับรอง',
       contact: 'ไปที่ติดต่อ',
       cv: 'ดาวน์โหลด CV',

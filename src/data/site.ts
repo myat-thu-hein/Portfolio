@@ -4,7 +4,7 @@
 
 export const siteConfig = {
   /**
-   * Show placeholder projects / certifications / education items.
+   * Show placeholder projects / certifications.
    * Set to false before sharing the site with recruiters if you have not
    * replaced them yet — placeholder entries are then hidden, and empty
    * sections disappear from the page and the menu.

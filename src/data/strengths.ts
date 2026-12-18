@@ -32,10 +32,10 @@ export const strengths: Strength[] = [
     icon: 'shuffle',
     title: { en: 'Adaptability', my: 'လိုက်လျောညီထွေ ပြောင်းလဲနိုင်စွမ်း', th: 'ความสามารถในการปรับตัว', ja: '適応力' },
     description: {
-      en: "I'm comfortable moving between development, design and IT support tasks, and picking up new tools when a project requires them.",
-      my: 'Development၊ Design နှင့် IT Support လုပ်ငန်းများကြား အလွယ်တကူ ကူးပြောင်းလုပ်ဆောင်နိုင်ပြီး Project အတွက် လိုအပ်သော Tool အသစ်များကိုလည်း လေ့လာအသုံးပြုနိုင်ပါသည်။',
-      th: 'ปรับตัวได้ดีเมื่อต้องสลับระหว่างงานพัฒนา งานออกแบบ และงานไอทีซัพพอร์ต และพร้อมเรียนรู้เครื่องมือใหม่เมื่องานต้องการ',
-      ja: '開発・デザイン・ITサポートの業務を柔軟に行き来し、プロジェクトに必要な新しいツールも積極的に習得します。',
+      en: "I'm comfortable moving between development and design tasks, and picking up new tools when a project requires them.",
+      my: 'Development နှင့် Design လုပ်ငန်းများကြား အလွယ်တကူ ကူးပြောင်းလုပ်ဆောင်နိုင်ပြီး Project အတွက် လိုအပ်သော Tool အသစ်များကိုလည်း လေ့လာအသုံးပြုနိုင်ပါသည်။',
+      th: 'ปรับตัวได้ดีเมื่อต้องสลับระหว่างงานพัฒนากับงานออกแบบ และพร้อมเรียนรู้เครื่องมือใหม่เมื่องานต้องการ',
+      ja: '開発とデザインの業務を柔軟に行き来し、プロジェクトに必要な新しいツールも積極的に習得します。',
     },
   },
   {
@@ -87,10 +87,10 @@ export const strengths: Strength[] = [
     icon: 'telescope',
     title: { en: 'Technical curiosity', my: 'နည်းပညာကို စူးစမ်းလိုစိတ်', th: 'ความใฝ่รู้ทางเทคนิค', ja: '技術への好奇心' },
     description: {
-      en: 'I enjoy understanding how systems work beneath the surface — from APIs and databases to networks and cloud services.',
-      my: 'API နှင့် Database များမှသည် Network နှင့် Cloud ဝန်ဆောင်မှုများအထိ စနစ်များ နောက်ကွယ်တွင် မည်သို့ အလုပ်လုပ်သည်ကို နားလည်ရခြင်းကို နှစ်သက်ပါသည်။',
-      th: 'สนุกกับการทำความเข้าใจการทำงานเบื้องหลังของระบบ ตั้งแต่ API และฐานข้อมูล ไปจนถึงเครือข่ายและบริการคลาวด์',
-      ja: 'APIやデータベースからネットワーク、クラウドサービスまで、システムが内部でどう動いているのかを理解することに楽しさを感じます。',
+      en: 'I enjoy understanding how systems work beneath the surface — from the interface down to APIs, databases and real-time updates.',
+      my: 'Interface မှသည် API၊ Database နှင့် Real-time Update များအထိ စနစ်များ နောက်ကွယ်တွင် မည်သို့ အလုပ်လုပ်သည်ကို နားလည်ရခြင်းကို နှစ်သက်ပါသည်။',
+      th: 'สนุกกับการทำความเข้าใจการทำงานเบื้องหลังของระบบ ตั้งแต่หน้าจอผู้ใช้ ไปจนถึง API ฐานข้อมูล และการอัปเดตแบบเรียลไทม์',
+      ja: '画面からAPI、データベース、リアルタイム更新まで、システムが内部でどう動いているのかを理解することに楽しさを感じます。',
     },
   },
 ]

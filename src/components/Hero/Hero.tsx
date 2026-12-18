@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowRight, Cloud, CodeXml, Download, Mail, PenTool, Wrench, type LucideIcon } from 'lucide-react'
-import { useRef, type PointerEvent } from 'react'
+import { ArrowDown, ArrowRight, CodeXml, Download, Mail, PenTool, type LucideIcon } from 'lucide-react'
+import { useRef, useState, type PointerEvent } from 'react'
 import { personalInfo } from '@/data/personalInfo'
 import { useI18n } from '@/i18n/context'
 import type { ColorTheme, SkillCategoryId } from '@/types'
@@ -9,16 +9,15 @@ import { SectionLink } from '../Navbar/SectionLink'
 import { buttonStyles } from '../ui/buttonStyles'
 import { MotionToggle } from '../ui/MotionToggle'
 import { PulseDot } from '../ui/PulseDot'
+import { Hero3D } from '../three/Lazy3D'
 import { HeroBackground } from './HeroBackground'
-import type { PointerState } from './ParticleNetwork'
 import { ProfilePortrait } from './ProfilePortrait'
 import { TypedRoles } from './TypedRoles'
 
 /** Professional interests; each links to its card in the Skills section. */
-const interests: { id: Exclude<SkillCategoryId, 'cloud'>; icon: LucideIcon; theme: ColorTheme }[] = [
+const interests: { id: SkillCategoryId; icon: LucideIcon; theme: ColorTheme }[] = [
   { id: 'fullstack', icon: CodeXml, theme: 'blue' },
   { id: 'uiux', icon: PenTool, theme: 'violet' },
-  { id: 'it', icon: Wrench, theme: 'emerald' },
 ]
 
 const chipClass =
@@ -51,18 +50,21 @@ function AnimatedName({ name, delay }: { name: string; delay: number }) {
 
 export function Hero() {
   const { t, l } = useI18n()
-  const { availability, headline, intro, typedRoles, name, cv, currentlyLearning } = personalInfo
+  const { availability, headline, intro, typedRoles, name, cv } = personalInfo
   const hasProjects = visibleSections.includes('projects')
 
-  // Pointer position for the grid light, particle links and icon parallax (desktop pointers only).
+  // Pointer position for the grid light and icon parallax (desktop pointers only).
   const sectionRef = useRef<HTMLElement>(null)
-  const pointer = useRef<PointerState>({ x: 0, y: 0, active: false })
+  const portraitRef = useRef<HTMLDivElement>(null)
+  const portraitColumnRef = useRef<HTMLDivElement>(null)
+  const [scene3dReady, setScene3dReady] = useState(false)
+  const pointer = useRef({ x: 0, y: 0 })
   const frame = useRef(0)
   const onPointerMove = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== 'mouse') return
     const el = e.currentTarget
     const rect = el.getBoundingClientRect()
-    pointer.current = { x: e.clientX - rect.left, y: e.clientY - rect.top, active: true }
+    pointer.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
     if (frame.current) return
     frame.current = requestAnimationFrame(() => {
       frame.current = 0
@@ -75,7 +77,6 @@ export function Hero() {
     })
   }
   const onPointerLeave = () => {
-    pointer.current = { ...pointer.current, active: false }
     if (sectionRef.current) sectionRef.current.dataset.pointer = 'off'
   }
 
@@ -88,7 +89,14 @@ export function Hero() {
       onPointerLeave={onPointerLeave}
       className="group/hero relative isolate overflow-hidden pb-24 pt-28 outline-none sm:pt-32 lg:flex lg:min-h-[min(100svh,62rem)] lg:items-center lg:pb-28 lg:pt-24"
     >
-      <HeroBackground pointer={pointer} />
+      <HeroBackground />
+      {/* 3D layer (decorative): glass tech tokens orbit the portrait; loads after the page settles */}
+      <Hero3D
+        anchorRef={portraitRef}
+        boundsRef={portraitColumnRef}
+        onReady={() => setScene3dReady(true)}
+        className="pointer-events-none absolute inset-0 -z-10"
+      />
 
       <div className="container-page grid grid-cols-1 items-center gap-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
         {/* Text column */}
@@ -139,8 +147,7 @@ export function Hero() {
             {l(intro)}
           </p>
 
-          {/* Professional interests, then what I'm currently learning (styled differently on purpose:
-              it is something I'm studying, not experience). */}
+          {/* Professional focus; each chip links to its Skills card */}
           <div style={stagger(6)} className="animate-enter mt-7">
             <p id="hero-interests" className="label-caps mb-2.5 text-fg-subtle">
               {t.hero.interestsLabel}
@@ -156,16 +163,6 @@ export function Hero() {
                   </SectionLink>
                 </li>
               ))}
-              <li className="cat-cyan">
-                <SectionLink to="skills-cloud" className={cn(chipClass, 'border-dashed border-cat/45 hover:border-cat/70 hover:bg-cat/[0.06]')}>
-                  <span className={chipIconClass}>
-                    <Cloud aria-hidden className="size-3.5" />
-                  </span>
-                  <span>
-                    <span className="text-cat-fg">{t.hero.learningLabel}:</span> {l(currentlyLearning)}
-                  </span>
-                </SectionLink>
-              </li>
             </ul>
           </div>
 
@@ -188,8 +185,8 @@ export function Hero() {
         </div>
 
         {/* Portrait column */}
-        <div className="animate-enter-lift order-1 pb-6 lg:order-2 lg:pb-0" style={{ animationDelay: '0.1s' }}>
-          <ProfilePortrait />
+        <div ref={portraitColumnRef} className="animate-enter-lift order-1 pb-6 lg:order-2 lg:pb-0" style={{ animationDelay: '0.1s' }}>
+          <ProfilePortrait frameRef={portraitRef} showChips={!scene3dReady} />
         </div>
       </div>
 

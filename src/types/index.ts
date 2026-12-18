@@ -22,11 +22,11 @@ export interface Skill {
 
 export interface SkillGroup {
   /** Key into the UI dictionary (skills.groups.*) */
-  label: 'frontend' | 'backend' | 'database' | 'practices' | 'tools' | 'support' | 'networking' | 'topics'
+  label: 'frontend' | 'backend' | 'database' | 'tools' | 'practices' | 'designTools'
   skills: Skill[]
 }
 
-export type SkillCategoryId = 'fullstack' | 'uiux' | 'it' | 'cloud'
+export type SkillCategoryId = 'fullstack' | 'uiux'
 
 export interface SkillCategory {
   id: SkillCategoryId
@@ -34,13 +34,11 @@ export interface SkillCategory {
   title: LocalizedString
   description: LocalizedString
   groups: SkillGroup[]
-  /** An area you are currently learning: shown with a "Currently learning" label, not as experience. */
-  learning?: boolean
 }
 
 /* --------------------------- Projects --------------------------- */
 
-export type ProjectCategory = 'fullstack' | 'uiux' | 'cloud' | 'it' | 'academic'
+export type ProjectCategory = 'fullstack' | 'uiux' | 'academic'
 
 export interface ProjectScreenshot {
   /** Path to an image in /public (e.g. '/images/projects/my-app-1.webp'). Leave empty for a placeholder frame. */
@@ -74,10 +72,12 @@ export interface Project {
   /** Shows a "Placeholder" badge. Set to false (or delete) once real content is added. */
   isPlaceholder?: boolean
   title: string
-  /** 1–2 sentence description shown on the card */
+  /** Short subtitle shown under the name, e.g. 'Real-time POS & Restaurant Management' */
+  tagline?: LocalizedString
+  /** 1–2 sentence description (case-study page, search) */
   summary: LocalizedString
-  /** Optional shorter, one-line description used on the CV (falls back to the English summary) */
-  cvSummary?: string
+  /** What you built: 2–3 bullet points shown on the card (from the CV) */
+  highlights: LocalizedString[]
   /** First category is treated as the primary one (sets the accent colour) */
   categories: ProjectCategory[]
   technologies: string[]
@@ -95,29 +95,13 @@ export interface Project {
   caseStudy?: ProjectCaseStudy
 }
 
-/* --------------------------- Education -------------------------- */
-
-export interface EducationEntry {
-  institution: LocalizedString
-  degree: LocalizedString
-  status: 'studying' | 'completed'
-  /** Current academic year (1-based). Used for the year label and progress tracker. */
-  currentYear?: number
-  /** Total years in the programme. */
-  totalYears?: number
-  /** Graduation year (expected, or actual when status is 'completed') */
-  expectedGraduation: number
-  location?: LocalizedString
-  website?: string
-}
-
 /* ------------------------- Certifications ----------------------- */
 
 export interface Certification {
   isPlaceholder?: boolean
-  /** Certification name, e.g. 'Google IT Support Professional Certificate' */
+  /** Certification name, e.g. 'Google UX Design' */
   title: string
-  /** Issuing organisation, e.g. Google, Coursera, Cisco Networking Academy, Microsoft, AWS */
+  /** Issuing organisation, e.g. IBM, Google, Edureka */
   issuer: string
   /** Optional link where the credential can be verified */
   credentialUrl?: string
@@ -131,9 +115,9 @@ export interface Certification {
 
 export interface LanguageSkill {
   /** e.g. 'English' */
-  name: string
-  /** e.g. 'Native', 'Intermediate', 'Conversational', 'JLPT N4' */
-  level: string
+  name: LocalizedString
+  /** e.g. 'Native', 'Intermediate', 'Conversational' */
+  level: LocalizedString
 }
 
 /* --------------------------- Strengths -------------------------- */

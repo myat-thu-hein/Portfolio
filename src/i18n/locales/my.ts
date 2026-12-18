@@ -3,7 +3,7 @@ import type { Dictionary } from './en'
 /* Burmese UI strings (မြန်မာဘာသာ). Written without gendered pronouns/particles. */
 const my: Dictionary = {
   meta: {
-    title: 'Myat Thu Hein — Full-Stack Software Developer၊ UI/UX Designer နှင့် IT Support Specialist',
+    title: 'Myat Thu Hein — Full-Stack Software Developer နှင့် UI/UX Designer',
     projectTitle: '{title} — Case Study · Myat Thu Hein',
     notFoundTitle: 'စာမျက်နှာ ရှာမတွေ့ပါ · Myat Thu Hein',
   },
@@ -27,7 +27,6 @@ const my: Dictionary = {
     about: 'အကြောင်း',
     skills: 'ကျွမ်းကျင်မှု',
     projects: 'ပရောဂျက်',
-    education: 'ပညာရေး',
     certifications: 'လက်မှတ်',
     contact: 'ဆက်သွယ်ရန်',
     downloadCv: 'CV ရယူရန်',
@@ -38,7 +37,6 @@ const my: Dictionary = {
     interests: {
       fullstack: 'Full-Stack Software Developer',
       uiux: 'UI/UX Designer',
-      it: 'IT Support Specialist',
     },
     ctaProjects: 'ပရောဂျက်များ ကြည့်ရန်',
     ctaCv: 'CV ဒေါင်းလုဒ်ရယူရန်',
@@ -46,7 +44,6 @@ const my: Dictionary = {
     photoAlt: 'အနက်ရောင် ဝတ်စုံနှင့် နက်ကတိုင် ဝတ်ဆင်ထားသော Myat Thu Hein ၏ ဓာတ်ပုံ',
     scroll: 'ဆက်ကြည့်ရန်',
     rolesLabel: 'ရာထူးများ',
-    learningLabel: 'လက်ရှိ လေ့လာနေသည်',
     facts: {
       graduation: '{year} တွင် ဘွဲ့ရမည်',
       location: '{location}တွင် နေထိုင်',
@@ -60,11 +57,13 @@ const my: Dictionary = {
     fields: {
       name: 'အမည်',
       university: 'တက္ကသိုလ်',
-      major: 'အဓိက ဘာသာရပ်',
       year: 'ပညာသင်နှစ်',
       graduation: 'ဘွဲ့ရမည့်နှစ်',
       location: 'နေရပ်',
-      interest: 'အလုပ်အကိုင် စိတ်ဝင်စားမှု',
+      degree: 'ဘွဲ့',
+      seeking: 'ရှာဖွေနေသည်',
+      availability: 'Internship ဆင်းနိုင်သည့်ကာလ',
+      languages: 'ဘာသာစကားများ',
     },
     values: {
       graduation: '{year} (မျှော်မှန်း)',
@@ -75,28 +74,24 @@ const my: Dictionary = {
   skills: {
     eyebrow: 'ကျွမ်းကျင်မှု',
     title: 'ကျွမ်းကျင်မှုများ',
-    subtitle: 'ဆော့ဖ်ဝဲဖွံ့ဖြိုးရေး၊ ဒီဇိုင်းနှင့် IT ပံ့ပိုးမှုတို့တွင် အသုံးပြုသော နည်းပညာများနှင့် လုပ်ငန်းစဉ်များ။',
+    subtitle: 'Full-Stack Web App များကို ဒီဇိုင်းဆွဲပြီး တည်ဆောက်ရာတွင် အသုံးပြုသော နည်းပညာများနှင့် လုပ်ငန်းစဉ်များ။',
     groups: {
       frontend: 'Frontend',
       backend: 'Backend',
       database: 'Database',
       practices: 'ဒီဇိုင်း လုပ်ငန်းစဉ်',
-      tools: 'Tools',
-      support: 'ပံ့ပိုးမှုနှင့် ထိန်းသိမ်းမှု',
-      networking: 'Networking',
-      topics: 'အကြောင်းအရာများ',
+      tools: 'Tool များနှင့် Deployment',
+      designTools: 'ဒီဇိုင်း Tool များ',
     },
-    learning: 'လက်ရှိ လေ့လာနေသည်',
+    sphereHint: 'လှည့်ကြည့်ရန် ဆွဲပါ',
   },
   projects: {
     eyebrow: 'ပရောဂျက်',
     title: 'ရွေးချယ်ထားသော ပရောဂျက်များ',
-    subtitle: 'Source Code နှင့် Live Demo များ ပါဝင်သော ကျွန်ုပ်၏ Full-Stack ပရောဂျက်များ။',
+    subtitle: 'Live Demo နှင့် Source Code ပါဝင်သော ကျွန်ုပ် တည်ဆောက်ပြီး Deploy လုပ်ထားသည့် Full-Stack App များ။',
     categories: {
       fullstack: 'Full-Stack',
       uiux: 'UI/UX ဒီဇိုင်း',
-      cloud: 'Cloud နှင့် DevOps',
-      it: 'IT နှင့် Networking',
       academic: 'ပညာရေး',
     },
     technologies: 'နည်းပညာများ',
@@ -104,6 +99,7 @@ const my: Dictionary = {
     github: 'GitHub',
     liveDemo: 'Live Demo',
     placeholder: 'နမူနာ',
+    highlights: 'တည်ဆောက်ခဲ့သည်များ',
   },
   caseStudy: {
     back: 'ပရောဂျက်အားလုံး',
@@ -143,24 +139,6 @@ const my: Dictionary = {
     notFoundTitle: 'ပရောဂျက် ရှာမတွေ့ပါ',
     notFoundText: 'ရှာဖွေနေသော ပရောဂျက် မရှိပါ သို့မဟုတ် အမည် ပြောင်းလဲထားနိုင်ပါသည်။',
   },
-  education: {
-    eyebrow: 'ပညာရေး',
-    title: 'ပညာရေး',
-    subtitle: 'ကွန်ပျူတာသိပ္ပံဆိုင်ရာ ပညာရေး အခြေခံ။',
-    status: {
-      studying: 'လက်ရှိ တက်ရောက်နေဆဲ',
-      completed: 'ပြီးဆုံးပြီး',
-    },
-    degree: 'ဘာသာရပ်',
-    statusLabel: 'အခြေအနေ',
-    year: 'ပညာသင်နှစ်',
-    graduation: 'ဘွဲ့ရရန် မျှော်မှန်းနှစ်',
-    progress: 'ဘွဲ့ ပြီးမြောက်မှု အခြေအနေ',
-    yearN: '{n} နှစ်မြောက်',
-    current: 'လက်ရှိ',
-    graduationMilestone: 'ဘွဲ့ရ',
-    visitWebsite: 'တက္ကသိုလ် ဝက်ဘ်ဆိုက်',
-  },
   certifications: {
     eyebrow: 'လက်မှတ်',
     title: 'အသိအမှတ်ပြု လက်မှတ်များ',
@@ -173,13 +151,13 @@ const my: Dictionary = {
   contact: {
     eyebrow: 'ဆက်သွယ်ရန်',
     title: 'ချိတ်ဆက်ပြီး ကောင်းမွန်သည့်အရာများကို အတူတကွ တည်ဆောက်ကြစို့။',
-    description:
-      'နည်းပညာဆိုင်ရာ အသိပညာကို အသုံးချနိုင်မည့်၊ အဓိပ္ပာယ်ရှိသော ပရောဂျက်များတွင် ပါဝင်နိုင်မည့်နှင့် ကျွမ်းကျင်မှုများကို ဖွံ့ဖြိုးစေနိုင်မည့် ထိုင်းနိုင်ငံရှိ Internship အခွင့်အလမ်းများကို လက်ရှိ ရှာဖွေနေပါသည်။',
+    description: 'Full-Stack Developer Internship ကို ရှာဖွေနေပြီး ၂၀၂၇ ဇွန်လမှ စက်တင်ဘာလအထိ ဆင်းနိုင်ပါသည်။ သင့်အဖွဲ့အတွက် အထောက်အကူ ဖြစ်နိုင်မည်ဆိုပါက ဆက်သွယ်ပေးပါ။',
     methods: {
       email: 'အီးမေးလ်',
       github: 'GitHub',
       linkedin: 'LinkedIn',
       location: 'နေရပ်',
+      phone: 'ဖုန်း',
     },
     copyEmail: 'အီးမေးလ်လိပ်စာ ကူးယူရန်',
     copied: 'ကူးယူပြီး',
@@ -251,7 +229,6 @@ const my: Dictionary = {
       about: 'ကိုယ်ရေးအကြောင်းသို့',
       skills: 'ကျွမ်းကျင်မှုများ ကြည့်ရန်',
       projects: 'ပရောဂျက်များ ကြည့်ရန်',
-      education: 'ပညာရေးသို့',
       certifications: 'လက်မှတ်များသို့',
       contact: 'ဆက်သွယ်ရန်သို့',
       cv: 'CV ဒေါင်းလုဒ်ရယူရန်',

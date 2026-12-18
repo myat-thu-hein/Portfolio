@@ -62,12 +62,25 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="flex items-start justify-between gap-3">
-          <h3 lang="en" className="text-xl font-semibold tracking-tight text-fg">
-            {project.title}
-          </h3>
+          <div className="min-w-0">
+            <h3 lang="en" className="text-xl font-semibold tracking-tight text-fg">
+              {project.title}
+            </h3>
+            {project.tagline && <p className="mt-1 text-sm font-medium text-cat-fg">{l(project.tagline)}</p>}
+          </div>
           {project.isPlaceholder && <PlaceholderBadge />}
         </div>
-        <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-fg-muted">{l(project.summary)}</p>
+
+        {/* What I built (from the CV) */}
+        <p className="sr-only">{t.projects.highlights}</p>
+        <ul className="mt-4 space-y-2.5">
+          {project.highlights.map((point, i) => (
+            <li key={i} className="flex gap-3 text-[0.9375rem] leading-relaxed text-fg-muted">
+              <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-cat shadow-[0_0_10px_var(--cat)]" />
+              <span>{l(point)}</span>
+            </li>
+          ))}
+        </ul>
 
         {project.technologies.length > 0 && (
           <div className="mt-5">

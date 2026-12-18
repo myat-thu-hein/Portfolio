@@ -2,7 +2,6 @@ import { useEffect, type ComponentType } from 'react'
 import { About } from '@/components/About/About'
 import { Certifications } from '@/components/Certifications/Certifications'
 import { Contact } from '@/components/Contact/Contact'
-import { Education } from '@/components/Education/Education'
 import { Hero } from '@/components/Hero/Hero'
 import { Projects } from '@/components/Projects/Projects'
 import { Skills } from '@/components/Skills/Skills'
@@ -17,7 +16,6 @@ const SECTIONS: Record<SectionId, ComponentType> = {
   about: About,
   skills: Skills,
   projects: Projects,
-  education: Education,
   certifications: Certifications,
   contact: Contact,
 }

@@ -1,4 +1,5 @@
 import { Award, BadgeCheck, ExternalLink as ExternalLinkIcon } from 'lucide-react'
+import { useTilt } from '@/hooks/useTilt'
 import { useI18n } from '@/i18n/context'
 import type { Certification } from '@/types'
 import { publicAsset } from '@/utils/assets'
@@ -13,10 +14,12 @@ import { SectionHeading } from '../ui/SectionHeading'
 
 function CertificationCard({ cert, wide }: { cert: Certification; wide: boolean }) {
   const { t } = useI18n()
+  const tilt = useTilt<HTMLElement>(3.5)
   return (
     <article
+      {...tilt}
       className={cn(
-        'group grid h-full overflow-hidden rounded-3xl border bg-surface transition-colors hover:border-line-strong',
+        'tilt-card border-glow group grid h-full overflow-hidden rounded-3xl border bg-surface hover:border-accent/35 hover:shadow-lift',
         cert.isPlaceholder ? 'border-dashed border-line-strong' : 'border-line',
         wide && 'md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]',
       )}
@@ -30,7 +33,13 @@ function CertificationCard({ cert, wide }: { cert: Certification; wide: boolean 
         )}
       >
         {cert.image ? (
-          <img src={publicAsset(cert.image)} alt={`${cert.title} — ${cert.issuer}`} loading="lazy" decoding="async" className="size-full object-cover object-top" />
+          <img
+            src={publicAsset(cert.image)}
+            alt={`${cert.title} — ${cert.issuer}`}
+            loading="lazy"
+            decoding="async"
+            className="size-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+          />
         ) : (
           <div aria-hidden className="absolute inset-0 grid place-items-center">
             <div className="bg-grid absolute inset-0" />
@@ -92,7 +101,13 @@ export function Certifications() {
       />
       <ul className={cn('grid grid-cols-1 gap-6', single ? 'max-w-4xl' : 'sm:grid-cols-2 lg:grid-cols-3')}>
         {visibleCertifications.map((cert, i) => (
-          <Reveal as="li" key={`${cert.title}-${i}`} delay={(i % 3) * 0.06}>
+          <Reveal
+            as="li"
+            key={`${cert.title}-${i}`}
+            delay={(i % 3) * 0.06}
+            // Two columns on tablets: an odd last card sits centred under the others
+            className="sm:last:odd:col-span-2 sm:last:odd:mx-auto sm:last:odd:w-[calc(50%-0.75rem)] lg:last:odd:col-span-1 lg:last:odd:w-auto"
+          >
             <CertificationCard cert={cert} wide={single} />
           </Reveal>
         ))}

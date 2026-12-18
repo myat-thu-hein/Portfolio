@@ -3,8 +3,10 @@ import {
   Brain,
   BriefcaseBusiness,
   Building2,
+  CalendarCheck,
   CalendarDays,
   GraduationCap,
+  Languages,
   MapPin,
   MessageSquare,
   Puzzle,
@@ -45,11 +47,13 @@ export function About() {
   const facts: { icon: LucideIcon; label: string; value: string; lang?: string }[] = [
     { icon: UserRound, label: t.about.fields.name, value: name, lang: 'en' },
     { icon: Building2, label: t.about.fields.university, value: profile.university },
-    { icon: BookOpen, label: t.about.fields.major, value: profile.major },
+    { icon: BookOpen, label: t.about.fields.degree, value: profile.degree },
     { icon: CalendarDays, label: t.about.fields.year, value: profile.academicYear },
     { icon: GraduationCap, label: t.about.fields.graduation, value: profile.graduationExpected },
     { icon: MapPin, label: t.about.fields.location, value: profile.location },
-    { icon: BriefcaseBusiness, label: t.about.fields.interest, value: profile.careerInterest },
+    { icon: BriefcaseBusiness, label: t.about.fields.seeking, value: profile.seeking },
+    { icon: CalendarCheck, label: t.about.fields.availability, value: profile.availability },
+    { icon: Languages, label: t.about.fields.languages, value: profile.languages },
   ]
 
   return (

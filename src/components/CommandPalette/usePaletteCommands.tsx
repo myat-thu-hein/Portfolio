@@ -3,7 +3,6 @@ import {
   Copy,
   Download,
   FolderKanban,
-  GraduationCap,
   House,
   Languages,
   Mail,
@@ -45,7 +44,6 @@ const sectionIcons: Record<SectionId, LucideIcon> = {
   about: UserRound,
   skills: Sparkles,
   projects: FolderKanban,
-  education: GraduationCap,
   certifications: Award,
   contact: Mail,
 }
@@ -55,7 +53,6 @@ const sectionKeywords: Record<SectionId, string> = {
   about: 'about bio profile me',
   skills: 'skills technologies stack tools',
   projects: 'projects work portfolio case studies',
-  education: 'education university rangsit degree school',
   certifications: 'certifications certificates credentials',
   contact: 'contact email message hire reach',
 }
@@ -84,7 +81,6 @@ export function usePaletteCommands(onCopied: () => void): PaletteCommand[] {
     about: p.about,
     skills: p.skills,
     projects: p.projects,
-    education: p.education,
     certifications: p.certifications,
     contact: p.contact,
   }
