@@ -3,7 +3,7 @@ import type { Dictionary } from './en'
 /* Japanese UI strings (日本語). */
 const ja: Dictionary = {
   meta: {
-    title: 'Myat Thu Hein — フルスタック開発者・UI/UXデザイナー',
+    title: 'Myat Thu Hein — ソフトウェアエンジニア（インターン）・フルスタック・AI 搭載アプリ',
     projectTitle: '{title} — ケーススタディ · Myat Thu Hein',
     notFoundTitle: 'ページが見つかりません · Myat Thu Hein',
   },
@@ -81,11 +81,13 @@ const ja: Dictionary = {
     title: 'スキル',
     subtitle: 'フルスタックの Web アプリを設計・開発するために使っている技術と手法です。',
     groups: {
+      languages: 'プログラミング言語',
       frontend: 'フロントエンド',
       backend: 'バックエンド',
       database: 'データベース',
+      ai: 'AI 連携',
       practices: 'デザイン手法',
-      tools: 'ツールとデプロイ',
+      tools: 'ツールと DevOps',
       designTools: 'デザインツール',
     },
   },
@@ -155,7 +157,7 @@ const ja: Dictionary = {
   contact: {
     eyebrow: 'お問い合わせ',
     title: 'つながり、一緒に素晴らしいものをつくりましょう。',
-    description: 'フルスタック開発者のインターンシップを探しています。チームに貢献できそうでしたら、ぜひご連絡ください。',
+    description: 'ソフトウェアエンジニアのインターンシップを探しています。チームに貢献できそうでしたら、ぜひご連絡ください。',
     methods: {
       email: 'メール',
       github: 'GitHub',

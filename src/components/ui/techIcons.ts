@@ -1,4 +1,6 @@
 import {
+  Binary,
+  Bot,
   Braces,
   ChartColumn,
   Database,
@@ -7,6 +9,7 @@ import {
   Layers,
   MonitorSmartphone,
   Radio,
+  ScanSearch,
   ShieldCheck,
   Sparkles,
   type LucideIcon,
@@ -31,6 +34,7 @@ export const brandIcons: Record<string, BrandIcon> = {
   FastAPI: b.fastapi,
   Flask: b.flask,
   Django: b.django,
+  Java: b.openjdk,
   'Java (OOP)': b.openjdk,
   JWT: b.jsonwebtokens,
   MySQL: b.mysql,
@@ -46,6 +50,7 @@ export const brandIcons: Record<string, BrandIcon> = {
   GitHub: b.github,
   'Linux & command line': b.linux,
   Linux: b.linux,
+  'Linux (certified)': b.linux,
   Vercel: b.vercel,
   'Vercel AI SDK': b.vercel,
   Render: b.render,
@@ -64,4 +69,7 @@ export const genericIcons: Record<string, LucideIcon> = {
   Recharts: ChartColumn,
   pgvector: DatabaseZap,
   RAG: Sparkles,
+  'LLM APIs': Bot,
+  Embeddings: Binary,
+  'Vector search': ScanSearch,
 }

@@ -3,7 +3,7 @@ import type { Dictionary } from './en'
 /* Thai UI strings (ภาษาไทย). Written without gendered particles (ครับ/ค่ะ). */
 const th: Dictionary = {
   meta: {
-    title: 'Myat Thu Hein — นักพัฒนาซอฟต์แวร์ Full-Stack และนักออกแบบ UI/UX',
+    title: 'Myat Thu Hein — Software Engineer Intern · Full-Stack · แอปที่ขับเคลื่อนด้วย AI',
     projectTitle: '{title} — กรณีศึกษา · Myat Thu Hein',
     notFoundTitle: 'ไม่พบหน้า · Myat Thu Hein',
   },
@@ -81,11 +81,13 @@ const th: Dictionary = {
     title: 'ทักษะ',
     subtitle: 'เทคโนโลยีและแนวปฏิบัติที่ใช้ในการออกแบบและสร้างเว็บแอปแบบ Full-Stack',
     groups: {
+      languages: 'ภาษาโปรแกรม',
       frontend: 'Frontend',
       backend: 'Backend',
       database: 'ฐานข้อมูล',
+      ai: 'การผสานรวม AI',
       practices: 'กระบวนการออกแบบ',
-      tools: 'เครื่องมือและการ Deploy',
+      tools: 'เครื่องมือและ DevOps',
       designTools: 'เครื่องมือออกแบบ',
     },
   },
@@ -154,7 +156,7 @@ const th: Dictionary = {
   contact: {
     eyebrow: 'ติดต่อ',
     title: 'มาเชื่อมต่อและสร้างสิ่งที่ยอดเยี่ยมไปด้วยกัน',
-    description: 'กำลังมองหาโอกาสฝึกงานตำแหน่ง Full-Stack Developer หากคิดว่าสามารถช่วยทีมของคุณได้ ยินดีรับฟังเสมอ',
+    description: 'กำลังมองหาโอกาสฝึกงานตำแหน่ง Software Engineer หากคิดว่าสามารถช่วยทีมของคุณได้ ยินดีรับฟังเสมอ',
     methods: {
       email: 'อีเมล',
       github: 'GitHub',

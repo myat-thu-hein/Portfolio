@@ -3,7 +3,7 @@ import type { Dictionary } from './en'
 /* Burmese UI strings (မြန်မာဘာသာ). Written without gendered pronouns/particles. */
 const my: Dictionary = {
   meta: {
-    title: 'Myat Thu Hein — Full-Stack Software Developer နှင့် UI/UX Designer',
+    title: 'Myat Thu Hein — Software Engineer Intern · Full-Stack · AI-powered Apps',
     projectTitle: '{title} — Case Study · Myat Thu Hein',
     notFoundTitle: 'စာမျက်နှာ ရှာမတွေ့ပါ · Myat Thu Hein',
   },
@@ -81,11 +81,13 @@ const my: Dictionary = {
     title: 'ကျွမ်းကျင်မှုများ',
     subtitle: 'Full-Stack Web App များကို ဒီဇိုင်းဆွဲပြီး တည်ဆောက်ရာတွင် အသုံးပြုသော နည်းပညာများနှင့် လုပ်ငန်းစဉ်များ။',
     groups: {
+      languages: 'Programming ဘာသာစကားများ',
       frontend: 'Frontend',
       backend: 'Backend',
       database: 'Database',
+      ai: 'AI ပေါင်းစပ်ခြင်း',
       practices: 'ဒီဇိုင်း လုပ်ငန်းစဉ်',
-      tools: 'Tool များနှင့် Deployment',
+      tools: 'Tool များနှင့် DevOps',
       designTools: 'ဒီဇိုင်း Tool များ',
     },
   },
@@ -155,7 +157,7 @@ const my: Dictionary = {
   contact: {
     eyebrow: 'ဆက်သွယ်ရန်',
     title: 'ချိတ်ဆက်ပြီး ကောင်းမွန်သည့်အရာများကို အတူတကွ တည်ဆောက်ကြစို့။',
-    description: 'Full-Stack Developer Internship ကို ရှာဖွေနေပါသည်။ သင့်အဖွဲ့အတွက် အထောက်အကူ ဖြစ်နိုင်မည်ဆိုပါက ဆက်သွယ်ပေးပါ။',
+    description: 'Software Engineer Internship ကို ရှာဖွေနေပါသည်။ သင့်အဖွဲ့အတွက် အထောက်အကူ ဖြစ်နိုင်မည်ဆိုပါက ဆက်သွယ်ပေးပါ။',
     methods: {
       email: 'အီးမေးလ်',
       github: 'GitHub',

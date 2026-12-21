@@ -35,12 +35,6 @@ export const certifications: Certification[] = [
     credentialUrl: 'https://coursera.org/verify/professional-cert/GI782N26GC4P',
   },
   {
-    title: 'Google UX Design',
-    issuer: 'Google',
-    image: '/images/certifications/UXDesign.webp',
-    credentialUrl: 'https://www.coursera.org/account/accomplishments/professional-cert/certificate/VCUGKB0BK79D',
-  },
-  {
     title: 'Linux System Administration',
     issuer: 'Edureka',
     image: '/images/certifications/LinuxSystem.webp',
@@ -57,5 +51,11 @@ export const certifications: Certification[] = [
     issuer: 'Cisco',
     image: '/images/certifications/NetworkFundamentals.webp',
     credentialUrl: 'https://www.coursera.org/account/accomplishments/specialization/certificate/JU9VQ4S77RT2',
+  },
+  {
+    title: 'Google UX Design',
+    issuer: 'Google',
+    image: '/images/certifications/UXDesign.webp',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/professional-cert/certificate/VCUGKB0BK79D',
   },
 ]

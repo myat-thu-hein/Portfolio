@@ -1,9 +1,9 @@
 /* ==================================================================
    SKILLS
-   Taken from the Technical Skills section of the CV, plus the UI/UX
-   practice covered by the Google UX Design certificate.
-   Each category is one card in the Skills section; every skill name
-   also appears in the 3D skill sphere (icons come from TechIcon).
+   Taken from the Technical Skills section of the CV (same groups and
+   order), plus the UI/UX practice covered by the Google UX Design
+   certificate. Each category is one block in the Skills section;
+   icons come from TechIcon (src/components/ui/techIcons.ts).
    ================================================================== */
 import type { SkillCategory } from '@/types'
 
@@ -18,19 +18,28 @@ export const skillCategories: SkillCategory[] = [
       ja: 'フルスタック開発',
     },
     description: {
-      en: 'Building and deploying complete web apps: responsive frontends, REST APIs, authentication, databases and real-time features.',
-      my: 'Responsive Frontend၊ REST API၊ Authentication၊ Database နှင့် Real-time Feature များ ပါဝင်သော Web App အပြည့်အစုံကို တည်ဆောက်ပြီး Deploy လုပ်ခြင်း။',
-      th: 'สร้างและ deploy เว็บแอปครบวงจร ทั้ง Frontend แบบ Responsive, REST API, การยืนยันตัวตน, ฐานข้อมูล และฟีเจอร์แบบเรียลไทม์',
-      ja: 'レスポンシブなフロントエンド、REST API、認証、データベース、リアルタイム機能まで、Web アプリ全体を開発・デプロイします。',
+      en: 'Building and deploying complete web apps: responsive frontends, REST APIs, authentication, databases, real-time features and AI integration.',
+      my: 'Responsive Frontend၊ REST API၊ Authentication၊ Database၊ Real-time Feature နှင့် AI ပေါင်းစပ်မှုများ ပါဝင်သော Web App အပြည့်အစုံကို တည်ဆောက်ပြီး Deploy လုပ်ခြင်း။',
+      th: 'สร้างและ deploy เว็บแอปครบวงจร ทั้ง Frontend แบบ Responsive, REST API, การยืนยันตัวตน, ฐานข้อมูล, ฟีเจอร์แบบเรียลไทม์ และการผสานรวม AI',
+      ja: 'レスポンシブなフロントエンド、REST API、認証、データベース、リアルタイム機能、AI 連携まで、Web アプリ全体を開発・デプロイします。',
     },
     groups: [
       {
-        label: 'frontend',
+        label: 'languages',
         skills: [
+          { name: 'TypeScript' },
+          { name: 'JavaScript' },
+          { name: 'Python' },
+          { name: 'SQL' },
+          { name: 'Java' },
           { name: 'HTML5' },
           { name: 'CSS3' },
+        ],
+      },
+      {
+        label: 'frontend',
+        skills: [
           { name: 'React.js' },
-          { name: 'TypeScript' },
           { name: 'Next.js' },
           { name: 'Tailwind CSS' },
           { name: 'Responsive Design' },
@@ -42,15 +51,12 @@ export const skillCategories: SkillCategory[] = [
           { name: 'Node.js' },
           { name: 'NestJS' },
           { name: 'Express.js' },
-          { name: 'Python' },
           { name: 'FastAPI' },
-          { name: 'Flask' },
           { name: 'Django' },
-          { name: 'Java (OOP)' },
           { name: 'RESTful APIs' },
+          { name: 'Server-Sent Events' },
           { name: 'Auth.js' },
           { name: 'JWT' },
-          { name: 'Role-based access' },
         ],
       },
       {
@@ -59,10 +65,21 @@ export const skillCategories: SkillCategory[] = [
           { name: 'PostgreSQL' },
           { name: 'MySQL' },
           { name: 'MongoDB' },
-          { name: 'SQL' },
+          { name: 'Redis' },
           { name: 'Prisma' },
           { name: 'Drizzle ORM' },
-          { name: 'Database design' },
+          { name: 'pgvector' },
+        ],
+      },
+      {
+        label: 'ai',
+        skills: [
+          { name: 'LLM APIs' },
+          { name: 'Claude API' },
+          { name: 'Vercel AI SDK' },
+          { name: 'RAG' },
+          { name: 'Embeddings' },
+          { name: 'Vector search' },
         ],
       },
       {
@@ -71,7 +88,7 @@ export const skillCategories: SkillCategory[] = [
           { name: 'Git' },
           { name: 'GitHub' },
           { name: 'Docker' },
-          { name: 'Linux & command line' },
+          { name: 'Linux (certified)' },
           { name: 'Vercel' },
           { name: 'Render' },
         ],

@@ -22,7 +22,7 @@ export interface Skill {
 
 export interface SkillGroup {
   /** Key into the UI dictionary (skills.groups.*) */
-  label: 'frontend' | 'backend' | 'database' | 'tools' | 'practices' | 'designTools'
+  label: 'languages' | 'frontend' | 'backend' | 'database' | 'ai' | 'tools' | 'practices' | 'designTools'
   skills: Skill[]
 }
 

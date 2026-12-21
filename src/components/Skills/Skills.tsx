@@ -1,6 +1,8 @@
 import {
+  BrainCircuit,
   CodeXml,
   Database,
+  FileCode2,
   Lightbulb,
   MonitorSmartphone,
   PenTool,
@@ -25,9 +27,11 @@ const categoryIcons: Record<SkillCategoryId, LucideIcon> = {
 }
 
 const groupIcons: Record<SkillGroup['label'], LucideIcon> = {
+  languages: FileCode2,
   frontend: MonitorSmartphone,
   backend: Server,
   database: Database,
+  ai: BrainCircuit,
   tools: Wrench,
   practices: Lightbulb,
   designTools: PenTool,
@@ -80,8 +84,14 @@ function GroupBlock({ group, compact = false }: { group: SkillGroup; compact?: b
 
 /** A category with several groups: intro card + one card per group (bento grid). */
 function BentoCategory({ category }: { category: SkillCategory }) {
-  // Brand marks of this category's technologies (decorative; the names are listed in the group cards)
-  const marks = category.groups.flatMap((g) => g.skills.map((s) => s.name)).filter((name) => brandIcons[name])
+  // Brand marks of this category's technologies (decorative; the names are listed in the group cards).
+  // One mark per logo: "Vercel" and "Vercel AI SDK" share an icon.
+  const seen = new Set<unknown>()
+  const marks = category.groups
+    .flatMap((g) => g.skills.map((s) => s.name))
+    .filter((name) => brandIcons[name] && !seen.has(brandIcons[name]) && seen.add(brandIcons[name]))
+  // The intro card spans the rows of group cards beside it (two group cards per row on large screens)
+  const introRows = category.groups.length > 4 ? 'lg:row-span-3' : 'lg:row-span-2'
 
   return (
     <article
@@ -89,7 +99,7 @@ function BentoCategory({ category }: { category: SkillCategory }) {
       aria-labelledby={`skills-${category.id}-title`}
       className={cn(`cat-${category.theme}`, 'grid scroll-mt-24 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5')}
     >
-      <Reveal className="md:col-span-2 lg:col-span-4 lg:row-span-2">
+      <Reveal className={cn('md:col-span-2 lg:col-span-4', introRows)}>
         <div className={cn(cardClass, 'flex flex-col')}>
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-cat/15 blur-3xl" />
           <div aria-hidden className="absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-cat/60 to-transparent" />

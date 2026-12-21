@@ -1,10 +1,10 @@
 # Myat Thu Hein — Personal Portfolio
 
-A responsive portfolio for a Full-Stack Developer internship, built with **React 19, TypeScript, Tailwind CSS v4, Vite, Motion and Lucide**. All of the professional content comes from the CV in `public/cv/Myat-Thu-Hein-Resume-FullStack.pdf`.
+A responsive portfolio for a Software Engineer internship (full-stack and AI-powered apps), built with **React 19, TypeScript, Tailwind CSS v4, Vite, Motion and Lucide**. All of the professional content comes from the CV in `public/cv/Myat-Thu-Hein-Resume-FullStack.pdf`.
 
 - Six sections: Hero, About, Skills, Projects, Certifications and Contact.
-- Focus: **Full-Stack Software Development and UI/UX Design**.
-- Four real projects from the CV (SmartPOS, ShopShare, AI Interview Coach, DocChat), each with a Live Demo and a GitHub button, and five certifications (IBM Full Stack Software Developer, Google UX Design, Linux System Administration, Google IT Support, Cisco Network Fundamentals).
+- Focus: **Full-Stack Software Development (with AI integration) and UI/UX Design**.
+- Four real projects from the CV (AI Interview Coach, DocChat, ShopShare, SmartPOS), each with a Live Demo and a GitHub button, and five certifications (IBM Full Stack Software Developer, Linux System Administration, Google IT Support, Cisco Network Fundamentals, Google UX Design).
 - **Premium dark design**: deep near-black background, indigo-violet and cyan accents, glass navigation, bento-style cards and a calm particle wave in the hero (plain WebGL, no 3D library). See [Design system](#design-system).
 - The CV (PDF) downloads in one click from the navbar, hero, mobile menu and command palette.
 - Subtle interactive touches: typing roles, gently lifting cards with a cursor-following border glow, short fade-up scroll reveals and a <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> command palette. See [Interactive features](#interactive-features).
@@ -46,7 +46,7 @@ Requires Node.js 20.19+ (22 recommended).
 | **Particle wave** | Hero | A field of dots rolling like a slow wave along the bottom of the hero, with a soft swell under the mouse. One WebGL draw call, no library (`src/components/Hero/ParticleWave.tsx`). It stops when off screen, when the tab is hidden and when animations are paused or reduced (a still frame is shown). Without WebGL it is simply left out. |
 | **Calls to action** | Hero | **View Projects** and **Contact Me** scroll to their sections; **Download My CV** downloads the PDF. GitHub and LinkedIn sit beside the interests. |
 | **Interests** | Hero | The two professional interests (Full-Stack Software Developer, UI/UX Designer) link to their Skills cards. |
-| **Skills bento** | Skills | Full-Stack Development has an intro card plus one card per group (Frontend, Backend, Databases, Tools & deployment); UI/UX Design is one wide card. Each skill is a labelled chip with its icon. |
+| **Skills bento** | Skills | Full-Stack Development has an intro card plus one card per group (Languages, Frontend, Backend, Databases, AI integration, Tools & DevOps); UI/UX Design is one wide card. Each skill is a labelled chip with its icon. |
 | **Project cards** | Projects | Screenshot, title, tagline, summary, tech chips (first six, then "+N"), a **What I built** disclosure with the CV highlights, and GitHub / Live Demo buttons. Clicking a screenshot opens the live demo. |
 | **Card hover** | About, Skills, Projects, Certifications | Cards lift a few pixels, project and certificate borders glow under the cursor, and screenshots zoom slightly. |
 | **Scroll reveals** | Everywhere | Sections and cards fade up 18px as they scroll into view. |
@@ -66,7 +66,7 @@ All personal content lives in **`src/data/`**, so you never need to touch the co
 
 | File                         | What to edit                                                                     |
 | ---------------------------- | -------------------------------------------------------------------------------- |
-| `src/data/personalInfo.ts`   | Name, roles, university, degree, academic year, graduation year, location, internship availability, languages, email, phone, GitHub/LinkedIn, CV file, photo, headline, intro, bio |
+| `src/data/personalInfo.ts`   | Name, roles, university, degree, academic year, graduation year, location, availability badge, languages, email, phone, GitHub/LinkedIn, CV file, photo, headline, intro, bio |
 | `src/data/skills.ts`         | Skill categories (Full-Stack Development, UI/UX Design) and their groups         |
 | `src/data/projects.ts`       | Project cards: name, tagline, highlights, technologies, GitHub/demo links, thumbnail |
 | `src/data/certifications.ts` | Certifications you hold                                                          |
@@ -87,7 +87,7 @@ If you ever add placeholders and want to share the site before replacing them, s
 
 ### Skills
 
-Each card in `src/data/skills.ts` is one professional focus: **Full-Stack Development** (Frontend, Backend, Databases, Tools & deployment, as in the CV) and **UI/UX Design** (design practice from the Google UX Design certificate, and Figma). There are no percentage bars. A category with more than two groups is shown as a bento grid (intro card + one card per group); one with one or two groups is a single wide card. Icons come from `src/components/ui/techIcons.ts`.
+Each card in `src/data/skills.ts` is one professional focus: **Full-Stack Development** (Languages, Frontend, Backend, Databases, AI integration, Tools & DevOps, as in the CV) and **UI/UX Design** (design practice from the Google UX Design certificate, and Figma). There are no percentage bars. A category with more than two groups is shown as a bento grid (intro card + one card per group); one with one or two groups is a single wide card. Icons come from `src/components/ui/techIcons.ts`.
 
 ### Images (certificates, project screenshots)
 

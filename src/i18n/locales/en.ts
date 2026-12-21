@@ -3,7 +3,7 @@
 
 const en = {
   meta: {
-    title: 'Myat Thu Hein — Full-Stack Software Developer & UI/UX Designer',
+    title: 'Myat Thu Hein — Software Engineer Intern · Full-Stack · AI-powered Apps',
     projectTitle: '{title} — Case Study · Myat Thu Hein',
     notFoundTitle: 'Page not found · Myat Thu Hein',
   },
@@ -81,11 +81,13 @@ const en = {
     title: 'Skills',
     subtitle: 'The technologies and practices I use to design and build full-stack web apps.',
     groups: {
+      languages: 'Languages',
       frontend: 'Frontend',
       backend: 'Backend',
       database: 'Databases',
+      ai: 'AI integration',
       practices: 'Design practice',
-      tools: 'Tools & deployment',
+      tools: 'Tools & DevOps',
       designTools: 'Design tools',
     },
   },
@@ -155,7 +157,7 @@ const en = {
   contact: {
     eyebrow: 'Contact',
     title: 'Let’s Connect and Build Something Great.',
-    description: 'I’m seeking a Full-Stack Developer internship. If you think I could contribute to your team, I’d love to hear from you.',
+    description: 'I’m seeking a Software Engineer internship. If you think I could contribute to your team, I’d love to hear from you.',
     methods: {
       email: 'Email',
       github: 'GitHub',

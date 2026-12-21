@@ -14,10 +14,10 @@ export const personalInfo = {
   initials: 'MTH',
 
   /** Professional focus (meta tags, typing animation in the hero) */
-  roles: ['Full-Stack Software Developer', 'UI/UX Designer'],
+  roles: ['Software Engineer Intern', 'Full-Stack Developer', 'AI-powered Apps'],
 
   /** Roles cycled by the typing animation in the hero */
-  typedRoles: ['Full-Stack Software Developer', 'UI/UX Designer'],
+  typedRoles: ['Software Engineer Intern', 'Full-Stack Developer', 'AI-powered Apps'],
 
   /* Academic facts — the hero card and the About section read these values. */
   university: { en: 'Rangsit University', th: 'มหาวิทยาลัยรังสิต', ja: 'ランシット大学' } satisfies LocalizedString,
@@ -45,18 +45,16 @@ export const personalInfo = {
 
   /** What you are looking for (About section) */
   seeking: {
-    en: 'Full-Stack Developer internship',
-    my: 'Full-Stack Developer Internship',
-    th: 'ฝึกงานตำแหน่ง Full-Stack Developer',
-    ja: 'フルスタック開発者のインターンシップ',
+    en: 'Software Engineer internship',
+    my: 'Software Engineer Internship',
+    th: 'ฝึกงานตำแหน่ง Software Engineer',
+    ja: 'ソフトウェアエンジニアのインターンシップ',
   } satisfies LocalizedString,
-
 
   /** Languages you speak (About section). Add, remove or reorder entries. */
   languages: [
     { name: { en: 'Burmese', my: 'မြန်မာ', th: 'พม่า', ja: 'ビルマ語' }, level: { en: 'Native', my: 'မိခင်ဘာသာ', th: 'ภาษาแม่', ja: 'ネイティブ' } },
     { name: { en: 'English', my: 'အင်္ဂလိပ်', th: 'อังกฤษ', ja: '英語' }, level: { en: 'Intermediate', my: 'အလယ်အလတ်', th: 'ระดับกลาง', ja: '中級' } },
-    { name: { en: 'Thai', my: 'ထိုင်း', th: 'ไทย', ja: 'タイ語' }, level: { en: 'Conversational', my: 'စကားပြောဆိုနိုင်', th: 'สื่อสารได้', ja: '日常会話' } },
   ] satisfies LanguageSkill[],
 
   email: 'myatthuhein2883@gmail.com',
@@ -125,25 +123,25 @@ export const personalInfo = {
 
   /** Hero introduction (from the CV profile) */
   intro: {
-    en: "I'm a third-year Computer Science student at Rangsit University. I build and deploy full-stack web apps with Next.js, React, TypeScript, NestJS, FastAPI and PostgreSQL, including real-time updates, authentication, payments, caching and AI features.",
-    my: 'Rangsit University တွင် ကွန်ပျူတာသိပ္ပံ တတိယနှစ် ကျောင်းသား ဖြစ်ပါသည်။ Next.js၊ React၊ TypeScript၊ NestJS၊ FastAPI နှင့် PostgreSQL တို့ဖြင့် Real-time Update၊ Authentication၊ Payment၊ Caching နှင့် AI Feature များ ပါဝင်သော Full-Stack Web App များကို တည်ဆောက်ပြီး Deploy လုပ်ပါသည်။',
-    th: 'นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยรังสิต สร้างและ deploy เว็บแอปแบบ Full-Stack ด้วย Next.js, React, TypeScript, NestJS, FastAPI และ PostgreSQL ทั้งการอัปเดตแบบเรียลไทม์ การยืนยันตัวตน การชำระเงิน การแคช และฟีเจอร์ AI',
-    ja: 'ランシット大学コンピュータサイエンス専攻の3年生です。Next.js、React、TypeScript、NestJS、FastAPI、PostgreSQL を使い、リアルタイム更新、認証、決済、キャッシュ、AI 機能を備えたフルスタックの Web アプリを開発・デプロイしています。',
+    en: "I'm a third-year Computer Science student at Rangsit University. I build and deploy full-stack apps with React, Next.js, TypeScript, Node.js, NestJS, Python and PostgreSQL, and I build AI into them, including an AI interview coach that gives learners scored feedback.",
+    my: 'Rangsit University တွင် ကွန်ပျူတာသိပ္ပံ တတိယနှစ် ကျောင်းသား ဖြစ်ပါသည်။ React၊ Next.js၊ TypeScript၊ Node.js၊ NestJS၊ Python နှင့် PostgreSQL တို့ဖြင့် Full-Stack App များကို တည်ဆောက်ပြီး Deploy လုပ်ကာ သင်ယူသူများအား အမှတ်ပေး Feedback ပြန်ပေးသည့် AI Interview Coach ကဲ့သို့ AI ကိုလည်း ထည့်သွင်းပါသည်။',
+    th: 'นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยรังสิต สร้างและ deploy แอปแบบ Full-Stack ด้วย React, Next.js, TypeScript, Node.js, NestJS, Python และ PostgreSQL พร้อมผสาน AI เข้าไปในแอป เช่น โค้ชสัมภาษณ์งานด้วย AI ที่ให้ฟีดแบ็กพร้อมคะแนนแก่ผู้เรียน',
+    ja: 'ランシット大学コンピュータサイエンス専攻の3年生です。React、Next.js、TypeScript、Node.js、NestJS、Python、PostgreSQL でフルスタックのアプリを開発・デプロイし、学習者にスコア付きのフィードバックを返す AI 面接コーチのように、アプリに AI を組み込んでいます。',
   } satisfies LocalizedString,
 
   /** About section (from the CV profile, projects and certifications) */
   bio: [
     {
-      en: "I'm Myat Thu Hein, a third-year Computer Science student at Rangsit University, seeking a Full-Stack Developer internship.",
-      my: 'Myat Thu Hein ဖြစ်ပါသည်။ Rangsit University တွင် ကွန်ပျူတာသိပ္ပံ တတိယနှစ် ကျောင်းသားဖြစ်ပြီး Full-Stack Developer Internship ကို ရှာဖွေနေပါသည်။',
-      th: 'Myat Thu Hein นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยรังสิต กำลังมองหาโอกาสฝึกงานตำแหน่ง Full-Stack Developer',
-      ja: 'Myat Thu Hein です。ランシット大学コンピュータサイエンス専攻の3年生で、フルスタック開発者のインターンシップを探しています。',
+      en: "I'm Myat Thu Hein, a third-year Computer Science student at Rangsit University, seeking a Software Engineer internship.",
+      my: 'Myat Thu Hein ဖြစ်ပါသည်။ Rangsit University တွင် ကွန်ပျူတာသိပ္ပံ တတိယနှစ် ကျောင်းသားဖြစ်ပြီး Software Engineer Internship ကို ရှာဖွေနေပါသည်။',
+      th: 'Myat Thu Hein นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยรังสิต กำลังมองหาโอกาสฝึกงานตำแหน่ง Software Engineer',
+      ja: 'Myat Thu Hein です。ランシット大学コンピュータサイエンス専攻の3年生で、ソフトウェアエンジニアのインターンシップを探しています。',
     },
     {
-      en: 'I build full-stack web apps with Next.js, NestJS, FastAPI and PostgreSQL: a real-time point of sale system, an AI-powered multi-vendor marketplace, an AI interview coach and a document Q&A app. I have completed the IBM Full Stack Software Developer and Google UX Design professional certificates.',
-      my: 'Next.js၊ NestJS၊ FastAPI နှင့် PostgreSQL တို့ဖြင့် Real-time POS စနစ်၊ AI ပါဝင်သော ဆိုင်ပေါင်းစုံ Marketplace၊ AI Interview Coach နှင့် စာရွက်စာတမ်း Q&A App စသည့် Full-Stack Web App များကို တည်ဆောက်ထားပါသည်။ IBM Full Stack Software Developer နှင့် Google UX Design Professional Certificate များကို ရရှိထားပါသည်။',
-      th: 'สร้างเว็บแอปแบบ Full-Stack ด้วย Next.js, NestJS, FastAPI และ PostgreSQL ได้แก่ ระบบขายหน้าร้านแบบเรียลไทม์ มาร์เก็ตเพลสหลายร้านค้าที่ขับเคลื่อนด้วย AI โค้ชสัมภาษณ์งานด้วย AI และแอปถาม-ตอบจากเอกสาร และสำเร็จหลักสูตร IBM Full Stack Software Developer และ Google UX Design Professional Certificate',
-      ja: 'Next.js、NestJS、FastAPI、PostgreSQL を使って、リアルタイム POS システム、AI を活用したマルチベンダー型マーケットプレイス、AI 面接コーチ、ドキュメント Q&A アプリといったフルスタックの Web アプリを開発してきました。IBM Full Stack Software Developer と Google UX Design のプロフェッショナル認定を取得しています。',
+      en: 'I build and deploy full-stack apps and build AI into them: an AI interview coach that gives learners scored feedback, a document Q&A app that uses RAG, an AI-powered multi-vendor marketplace and a real-time point of sale system with AI demand forecasting. I hold the IBM Full Stack Software Developer Professional Certificate.',
+      my: 'AI ပါဝင်သော Full-Stack App များကို တည်ဆောက်ပြီး Deploy လုပ်ပါသည် — သင်ယူသူများအား အမှတ်ပေး Feedback ပြန်ပေးသည့် AI Interview Coach၊ RAG ကို အသုံးပြုသော စာရွက်စာတမ်း Q&A App၊ AI ပါဝင်သော ဆိုင်ပေါင်းစုံ Marketplace နှင့် AI ဖြင့် ဝယ်လိုအားကို ခန့်မှန်းပေးသော Real-time POS စနစ်။ IBM Full Stack Software Developer Professional Certificate ကို ရရှိထားပါသည်။',
+      th: 'สร้างและ deploy แอปแบบ Full-Stack ที่ผสาน AI ได้แก่ โค้ชสัมภาษณ์งานด้วย AI ที่ให้ฟีดแบ็กพร้อมคะแนนแก่ผู้เรียน แอปถาม-ตอบจากเอกสารด้วย RAG มาร์เก็ตเพลสหลายร้านค้าที่ขับเคลื่อนด้วย AI และระบบขายหน้าร้านแบบเรียลไทม์ที่พยากรณ์ความต้องการด้วย AI และได้รับ IBM Full Stack Software Developer Professional Certificate',
+      ja: 'AI を組み込んだフルスタックのアプリを開発・デプロイしてきました。学習者にスコア付きフィードバックを返す AI 面接コーチ、RAG を使ったドキュメント Q&A アプリ、AI を活用したマルチベンダー型マーケットプレイス、AI による需要予測を備えたリアルタイム POS システムです。IBM Full Stack Software Developer プロフェッショナル認定を取得しています。',
     },
   ] satisfies LocalizedString[],
 }

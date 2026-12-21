@@ -25,7 +25,7 @@ export function useProfile() {
     academicYear: academicYearLabel(t, personalInfo.academicYear),
     location,
     seeking: l(personalInfo.seeking),
-    /** e.g. "Burmese (Native) · English (Intermediate) · Thai (Conversational)" */
+    /** e.g. "Burmese (Native) · English (Intermediate)" */
     languages: personalInfo.languages.map((lang) => `${l(lang.name)} (${l(lang.level)})`).join(' · '),
     /** e.g. "Graduating 2028" */
     graduatingIn: format(t.hero.facts.graduation, { year: graduationYear }),
