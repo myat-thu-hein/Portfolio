@@ -38,7 +38,7 @@ const en = {
       fullstack: 'Full-Stack Software Developer',
       uiux: 'UI/UX Designer',
     },
-    ctaProjects: 'Explore My Projects',
+    ctaProjects: 'View Projects',
     ctaCv: 'Download My CV',
     ctaContact: 'Contact Me',
     photoAlt: 'Portrait of Myat Thu Hein wearing a black suit and tie',
@@ -68,6 +68,12 @@ const en = {
     values: {
       graduation: '{year} (expected)',
     },
+    stats: {
+      projects: 'Full-stack projects',
+      certifications: 'Certifications',
+      graduation: 'Expected graduation',
+      languages: 'Languages',
+    },
     strengthsTitle: 'How I work',
     strengthsSubtitle: 'Professional qualities I bring to every team and project.',
   },
@@ -83,7 +89,6 @@ const en = {
       tools: 'Tools & deployment',
       designTools: 'Design tools',
     },
-    sphereHint: 'Drag to rotate',
   },
   projects: {
     eyebrow: 'Projects',

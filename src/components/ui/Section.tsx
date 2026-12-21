@@ -14,26 +14,15 @@ interface SectionProps {
 export function Section({ id, children, className, tone: toneProp = 'auto' }: SectionProps) {
   const tone = toneProp === 'auto' ? (visibleSections.indexOf(id as SectionId) % 2 === 1 ? 'elevated' : 'default') : toneProp
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className={cn(
-        'relative py-20 outline-none sm:py-24 lg:py-28',
-        tone === 'elevated' && 'bg-bg-elevated/60 dark:bg-bg-elevated/55',
-        className,
-      )}
-    >
+    <section id={id} aria-labelledby={`${id}-title`} className={cn('relative py-24 outline-none sm:py-28 lg:py-32', className)}>
+      {/* Every other section gets a faint wash of colour at the top, for rhythm without hard bands */}
       {tone === 'elevated' && (
-        <>
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-line to-transparent" />
-          {/* A soft light travels along the top edge */}
-          <div
-            aria-hidden
-            className="animate-gradient pointer-events-none absolute inset-x-0 top-0 h-px bg-[length:200%_100%] bg-linear-to-r from-transparent via-accent/50 to-transparent"
-          />
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-line to-transparent" />
-        </>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--accent)_7%,transparent),transparent)]"
+        />
       )}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-line to-transparent" />
       <div className="container-page relative">{children}</div>
     </section>
   )

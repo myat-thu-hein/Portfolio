@@ -47,18 +47,20 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={cn(
-          'fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,box-shadow] duration-300',
-          scrolled || menuOpen
-            ? 'glass border-b border-line/80 shadow-[0_10px_30px_-20px_hsl(var(--shadow-color)/0.5)]'
-            : 'border-b border-transparent',
-        )}
-      >
-        <nav aria-label={t.a11y.mainNav} className="container-page flex h-16 items-center gap-4">
-          <SectionLink to="home" className="group flex items-center gap-3 rounded-xl" onNavigate={dismissMenu}>
+      {/* Floating glass bar: transparent over the hero, more solid once the page scrolls */}
+      <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4">
+        <nav
+          aria-label={t.a11y.mainNav}
+          className={cn(
+            'mx-auto flex h-14 max-w-[74rem] items-center gap-3 rounded-full border pl-2 pr-2 transition-[background-color,border-color,box-shadow] duration-300 sm:pl-2.5',
+            scrolled || menuOpen
+              ? 'glass border-line shadow-[inset_0_1px_0_0_var(--highlight),0_18px_40px_-24px_hsl(var(--shadow-color)/0.55)]'
+              : 'border-transparent bg-transparent',
+          )}
+        >
+          <SectionLink to="home" className="group flex items-center gap-3 rounded-full pr-2" onNavigate={dismissMenu}>
             <Monogram className="transition-transform duration-300 group-hover:scale-105" />
-            <Wordmark aria-hidden className="hidden sm:inline xl:inline lg:hidden" />
+            <Wordmark aria-hidden className="hidden sm:inline lg:hidden xl:inline" />
             <span className="sr-only">{t.a11y.home}</span>
           </SectionLink>
 
@@ -71,7 +73,7 @@ export function Navbar() {
                     to={id}
                     aria-current={isActive ? (isHome ? 'location' : 'true') : undefined}
                     className={cn(
-                      'relative isolate block rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                      'relative isolate block rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
                       isActive ? 'text-fg' : 'text-fg-muted hover:text-fg',
                     )}
                   >
@@ -79,7 +81,7 @@ export function Navbar() {
                       <m.span
                         layoutId="nav-active"
                         aria-hidden
-                        className="absolute inset-0 -z-10 rounded-lg border border-line bg-fg/[0.06]"
+                        className="absolute inset-0 -z-10 rounded-full border border-line bg-fg/[0.06] shadow-[inset_0_1px_0_0_var(--highlight)]"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                       />
                     )}
@@ -90,10 +92,10 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          <div className="ml-auto flex items-center gap-0.5 lg:ml-0">
             <LanguageSwitcher className="hidden sm:block" />
             <ThemeToggle />
-            <span className="ml-2 hidden md:block">
+            <span className="ml-1.5 hidden md:block">
               <a href={personalInfo.cv.url} download={personalInfo.cv.fileName} className={buttonStyles({ variant: 'primary', size: 'sm' })}>
                 <Download aria-hidden className="size-4" />
                 {t.nav.downloadCv}
@@ -106,7 +108,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
-              className="ml-1 grid size-10 place-items-center rounded-xl border border-line text-fg transition-colors hover:bg-fg/5 lg:hidden"
+              className="ml-1 grid size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-fg/5 lg:hidden"
             >
               <Menu aria-hidden className="size-5" />
             </button>

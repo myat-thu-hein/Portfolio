@@ -5,7 +5,6 @@ import { CommandPaletteProvider } from '@/components/CommandPalette/CommandPalet
 import { Footer } from '@/components/Footer/Footer'
 import { Navbar } from '@/components/Navbar/Navbar'
 import { BackToTop } from '@/components/ui/BackToTop'
-import { CursorGlow } from '@/components/ui/CursorGlow'
 import { useI18n } from '@/i18n/context'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
 import { useMotionPreference } from '@/hooks/useMotionPreference'
@@ -33,7 +32,6 @@ function Layout() {
         {t.a11y.skipToContent}
       </a>
       <CommandPaletteProvider>
-        <CursorGlow />
         <Navbar />
         <main id="main" tabIndex={-1} className="outline-none">
           <Suspense fallback={<PageFallback />}>

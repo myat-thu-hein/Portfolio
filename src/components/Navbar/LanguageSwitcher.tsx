@@ -76,7 +76,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             setOpen(true)
           }
         }}
-        className="flex h-10 items-center gap-1.5 rounded-xl border border-transparent px-2.5 text-sm font-medium text-fg-muted transition-colors hover:border-line hover:bg-fg/5 hover:text-fg aria-expanded:border-line aria-expanded:bg-fg/5 aria-expanded:text-fg"
+        className="flex h-10 items-center gap-1.5 rounded-full border border-transparent px-2.5 text-sm font-medium text-fg-muted transition-colors hover:border-line hover:bg-fg/5 hover:text-fg aria-expanded:border-line aria-expanded:bg-fg/5 aria-expanded:text-fg"
       >
         <Languages aria-hidden className="size-4" />
         <span aria-hidden className="font-mono text-xs tracking-wide">

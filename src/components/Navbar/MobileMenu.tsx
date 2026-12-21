@@ -107,7 +107,7 @@ export function MobileMenu({ open, onClose, onNavigate, active }: MobileMenuProp
                 type="button"
                 onClick={onClose}
                 aria-label={t.a11y.closeMenu}
-                className="grid size-10 place-items-center rounded-xl border border-line text-fg hover:bg-fg/5"
+                className="grid size-10 place-items-center rounded-full border border-line text-fg hover:bg-fg/5"
               >
                 <X aria-hidden className="size-5" />
               </button>

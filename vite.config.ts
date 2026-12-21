@@ -103,8 +103,6 @@ export default defineConfig(({ mode }) => {
           codeSplitting: {
             groups: [
               { name: 'vendor', test: /node_modules[\\/](react|react-dom|scheduler|react-router|@remix-run|cookie|set-cookie-parser)[\\/]/ },
-              // three.js + React Three Fiber: only downloaded when a 3D scene loads (after the first paint).
-              { name: 'three', test: /node_modules[\\/](three|@react-three|its-fine|zustand|suspend-react|react-use-measure)[\\/]/ },
             ],
           },
         },

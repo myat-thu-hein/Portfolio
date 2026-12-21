@@ -15,7 +15,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={label}
       title={label}
       className={cn(
-        'relative grid size-10 place-items-center overflow-hidden rounded-xl border border-transparent text-fg-muted transition-colors hover:border-line hover:bg-fg/5 hover:text-fg',
+        'relative grid size-10 place-items-center overflow-hidden rounded-full border border-transparent text-fg-muted transition-colors hover:border-line hover:bg-fg/5 hover:text-fg',
         className,
       )}
     >

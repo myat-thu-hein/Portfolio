@@ -18,7 +18,7 @@ const FIELDS: Field[] = ['name', 'email', 'subject', 'message']
 const EMPTY: ContactValues = { name: '', email: '', subject: '', message: '' }
 
 const inputBase =
-  'block w-full rounded-xl border bg-bg-sunken/60 px-4 text-[0.9375rem] text-fg placeholder:text-fg-subtle/80 transition-[border-color,box-shadow,background-color] read-only:opacity-70 focus:bg-surface-strong focus:outline-none focus:ring-4 dark:bg-white/[0.03] dark:focus:bg-white/[0.05]'
+  'block w-full rounded-xl border bg-bg-elevated px-4 text-[0.9375rem] text-fg shadow-[inset_0_1px_2px_rgb(0_0_0/0.04)] placeholder:text-fg-subtle/80 transition-[border-color,box-shadow,background-color] read-only:opacity-70 focus:outline-none focus:ring-4 dark:bg-white/[0.03] dark:shadow-none dark:focus:bg-white/[0.05]'
 const inputValid = 'border-line hover:border-line-strong focus:border-accent focus:ring-accent/15'
 const inputInvalid = 'border-red-500/70 focus:border-red-500 focus:ring-red-500/15'
 

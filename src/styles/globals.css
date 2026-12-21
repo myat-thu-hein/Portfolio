@@ -9,49 +9,53 @@
    (bg-bg, text-fg, border-line …) work in both light and dark themes.
    ------------------------------------------------------------------ */
 :root {
-  --bg: #f8fafc;
+  --bg: #fbfbfd;
   --bg-elevated: #ffffff;
-  --bg-sunken: #f1f5f9;
-  --surface: rgb(255 255 255 / 0.78);
+  --bg-sunken: #f4f4f7;
+  --surface: rgb(255 255 255 / 0.72);
   --surface-strong: #ffffff;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --fg: #0b1120;
-  --fg-muted: #475569;
-  --fg-subtle: #556274;
-  --accent: #3b82f6;
-  --accent-solid: #2563eb;
-  --accent-solid-hover: #1d4ed8;
-  --accent-fg: #1d4ed8;
-  --accent-2: #06b6d4;
+  --line: #e7e7ee;
+  --line-strong: #d4d4de;
+  --fg: #0a0a12;
+  --fg-muted: #52525b;
+  --fg-subtle: #63636e;
+  --accent: #6a5af9;
+  --accent-solid: #5b4bea;
+  --accent-solid-2: #7c3aed;
+  --accent-solid-hover: #4c3dd6;
+  --accent-fg: #4f3fd8;
+  --accent-2: #0891b2;
   --accent-2-fg: #0e7490;
-  --ring: #2563eb;
-  --grid-line: rgb(15 23 42 / 0.055);
-  --shadow-color: 222 47% 11%;
-  --glow: rgb(37 99 235 / 0.18);
+  --ring: #5b4bea;
+  --grid-line: rgb(10 10 18 / 0.05);
+  --shadow-color: 245 30% 20%;
+  --glow: rgb(91 75 234 / 0.28);
+  --highlight: rgb(255 255 255 / 0.9);
 }
 
 .dark {
-  --bg: #0b1120;
-  --bg-elevated: #111827;
-  --bg-sunken: #080d1a;
-  --surface: rgb(17 24 39 / 0.62);
-  --surface-strong: #111827;
-  --line: #263244;
-  --line-strong: #334155;
-  --fg: #f9fafb;
-  --fg-muted: #9ca3af;
-  --fg-subtle: #8792a3;
-  --accent: #3b82f6;
-  --accent-solid: #2563eb;
-  --accent-solid-hover: #1d4ed8;
-  --accent-fg: #60a5fa;
-  --accent-2: #06b6d4;
-  --accent-2-fg: #22d3ee;
-  --ring: #60a5fa;
-  --grid-line: rgb(148 163 184 / 0.07);
-  --shadow-color: 224 71% 2%;
-  --glow: rgb(59 130 246 / 0.22);
+  --bg: #07080c;
+  --bg-elevated: #0c0e14;
+  --bg-sunken: #050609;
+  --surface: rgb(255 255 255 / 0.028);
+  --surface-strong: #0f1118;
+  --line: rgb(255 255 255 / 0.085);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --fg: #f5f5f7;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #8b8b94;
+  --accent: #7c6cff;
+  --accent-solid: #5b4bea;
+  --accent-solid-2: #7c3aed;
+  --accent-solid-hover: #6a5af9;
+  --accent-fg: #a99cff;
+  --accent-2: #22d3ee;
+  --accent-2-fg: #67e8f9;
+  --ring: #a99cff;
+  --grid-line: rgb(255 255 255 / 0.045);
+  --shadow-color: 240 40% 2%;
+  --glow: rgb(124 108 255 / 0.4);
+  --highlight: rgb(255 255 255 / 0.06);
 }
 
 @theme inline {
@@ -67,6 +71,7 @@
   --color-fg-subtle: var(--fg-subtle);
   --color-accent: var(--accent);
   --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-2: var(--accent-solid-2);
   --color-accent-solid-hover: var(--accent-solid-hover);
   --color-accent-fg: var(--accent-fg);
   --color-accent-2: var(--accent-2);
@@ -185,14 +190,14 @@
   initial-value: 0deg;
 }
 
-/* Category identities (skills + projects) */
+/* Category identities (skills + projects): Full-Stack indigo, UI/UX pink */
 .cat-blue {
-  --cat: #3b82f6;
-  --cat-fg: #1d4ed8;
+  --cat: #6a5af9;
+  --cat-fg: #4338ca;
 }
 .cat-violet {
-  --cat: #8b5cf6;
-  --cat-fg: #6d28d9;
+  --cat: #ec4899;
+  --cat-fg: #be185d;
 }
 .cat-cyan {
   --cat: #06b6d4;
@@ -207,10 +212,12 @@
   --cat-fg: #b45309;
 }
 .dark .cat-blue {
-  --cat-fg: #60a5fa;
+  --cat: #7c6cff;
+  --cat-fg: #a99cff;
 }
 .dark .cat-violet {
-  --cat-fg: #a78bfa;
+  --cat: #f472b6;
+  --cat-fg: #f9a8d4;
 }
 .dark .cat-cyan {
   --cat-fg: #22d3ee;
@@ -244,6 +251,17 @@
     transition:
       background-color 0.3s ease,
       color 0.3s ease;
+  }
+
+  /* Very fine film grain over the page background (behind all content) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
@@ -282,7 +300,6 @@
 
 /* On-site "pause animations" control: freeze looping, decorative animations. */
 .motion-paused :is(.animate-float, .animate-drift, .animate-ping-slow, .animate-bounce, .animate-gradient, .animate-spin-slow, .animate-caret),
-.motion-paused :is(.border-conic, .text-gradient-flow)::after,
 .motion-paused .text-gradient-flow {
   animation-play-state: paused !important;
 }
@@ -292,8 +309,7 @@
 @media (pointer: coarse) {
   .animate-drift,
   .animate-gradient,
-  .text-gradient-flow,
-  .border-conic::after {
+  .text-gradient-flow {
     animation-play-state: paused !important;
   }
 }
@@ -369,11 +385,11 @@ html.motion-paused::view-transition-new(*) {
    ------------------------------------------------------------------ */
 @utility container-page {
   width: 100%;
-  max-width: 76rem;
+  max-width: 74rem;
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: 1.25rem;
   @media (width >= 40rem) {
-    padding-inline: 1.5rem;
+    padding-inline: 1.75rem;
   }
   @media (width >= 64rem) {
     padding-inline: 2rem;
@@ -382,15 +398,24 @@ html.motion-paused::view-transition-new(*) {
 
 /* Small uppercase label above lists and card sections */
 @utility label-caps {
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
+}
+
+/* Section titles and the hero name: solid at the top, softly fading towards the bottom */
+@utility text-display {
+  background-image: linear-gradient(180deg, var(--fg) 35%, color-mix(in oklab, var(--fg) 62%, var(--bg)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(100deg, var(--accent-fg) 10%, var(--accent-2-fg) 90%);
+  background-image: linear-gradient(100deg, var(--accent-fg) 10%, color-mix(in oklab, var(--accent-fg) 50%, var(--accent-2-fg)) 55%, var(--accent-2-fg) 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -398,15 +423,29 @@ html.motion-paused::view-transition-new(*) {
 
 @utility glass {
   background-color: var(--surface);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* Standard card: hairline border, faint surface and a 1px top highlight */
+@utility card {
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  box-shadow:
+    inset 0 1px 0 0 var(--highlight),
+    0 1px 2px hsl(var(--shadow-color) / 0.04);
 }
 
 @utility bg-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
+  background-size: 64px 64px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(var(--grid-line) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
 }
 
 @utility mask-fade-radial {
@@ -423,10 +462,10 @@ html.motion-paused::view-transition-new(*) {
 @utility shadow-lift {
   box-shadow:
     0 1px 2px hsl(var(--shadow-color) / 0.08),
-    0 24px 48px -20px hsl(var(--shadow-color) / 0.35);
+    0 30px 60px -28px hsl(var(--shadow-color) / 0.45);
 }
 
-/* Gradient hairline border (used on the profile frame and featured cards) */
+/* Gradient hairline border (portrait frame, featured panels) */
 @utility border-gradient {
   position: relative;
   &::after {
@@ -436,11 +475,11 @@ html.motion-paused::view-transition-new(*) {
     padding: 1px;
     border-radius: inherit;
     background: linear-gradient(
-      140deg,
-      color-mix(in oklab, var(--accent) 80%, transparent),
-      transparent 40%,
-      transparent 60%,
-      color-mix(in oklab, var(--accent-2) 70%, transparent)
+      150deg,
+      color-mix(in oklab, var(--accent) 75%, transparent),
+      color-mix(in oklab, var(--line-strong) 60%, transparent) 35%,
+      transparent 55%,
+      color-mix(in oklab, var(--accent-2) 55%, transparent)
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -469,36 +508,6 @@ html.motion-paused::view-transition-new(*) {
   animation: var(--animate-gradient);
 }
 
-/* Rotating conic hairline border (portrait frame, featured panels) */
-@utility border-conic {
-  position: relative;
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: conic-gradient(
-      from var(--angle),
-      transparent 0deg,
-      color-mix(in oklab, var(--accent) 90%, transparent) 60deg,
-      transparent 130deg,
-      transparent 190deg,
-      color-mix(in oklab, var(--accent-2) 85%, transparent) 250deg,
-      transparent 320deg
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-    animation: var(--animate-spin-slow);
-    pointer-events: none;
-  }
-}
-
 /* Border that lights up under the cursor (JS sets --mx / --my, see trackSpotlight) */
 @utility border-glow {
   position: relative;
@@ -509,8 +518,8 @@ html.motion-paused::view-transition-new(*) {
     padding: 1px;
     border-radius: inherit;
     background: radial-gradient(
-      260px circle at var(--mx, 50%) var(--my, 0%),
-      color-mix(in oklab, var(--cat, var(--accent)) 85%, transparent),
+      280px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in oklab, var(--cat, var(--accent)) 80%, transparent),
       transparent 70%
     );
     -webkit-mask:
@@ -530,44 +539,33 @@ html.motion-paused::view-transition-new(*) {
   }
 }
 
-/* Subtle 3D tilt — JS (useTilt) sets --rx / --ry; hovering lifts the card */
-@utility tilt-card {
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
+/* Cards rise a little on hover */
+@utility hover-lift {
   transition:
     transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.45s ease,
+    background-color 0.3s ease;
   &:hover {
-    --lift: -4px;
+    transform: translate3d(0, -4px, 0);
   }
   @media (prefers-reduced-motion: reduce) {
     &:hover {
-      --lift: 0px;
+      transform: none;
     }
   }
 }
-
-/* Hero icons drift with the pointer (hero sets --nx / --ny in -1…1; each icon sets --depth) */
-@utility pointer-parallax {
-  translate: calc(var(--nx, 0) * var(--depth, 10) * 1px) calc(var(--ny, 0) * var(--depth, 10) * 1px);
-  transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  @media (prefers-reduced-motion: reduce) {
-    translate: none;
-  }
-}
-.motion-paused .pointer-parallax {
-  translate: none;
+.motion-paused .hover-lift:hover {
+  transform: none;
 }
 
-/* Scroll-into-view entrance (see components/ui/Reveal.tsx): content rises and tilts upright in
-   perspective. Reduced motion or paused animations: a plain fade. */
+/* Scroll-into-view entrance (see components/ui/Reveal.tsx): a short fade-up. */
 @utility reveal {
   opacity: 0;
-  transform: perspective(1200px) translate3d(0, 26px, 0) rotateX(9deg) scale(0.985);
-  transform-origin: 50% 100%;
+  transform: translate3d(0, 18px, 0);
   transition:
     opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
   &[data-revealed] {
     opacity: 1;
     transform: none;
@@ -591,9 +589,9 @@ html.motion-paused::view-transition-new(*) {
     z-index: -1;
     border-radius: inherit;
     background: radial-gradient(
-      520px circle at var(--mx, 50%) var(--my, 0%),
-      color-mix(in oklab, var(--cat, var(--accent)) 13%, transparent),
-      transparent 42%
+      480px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in oklab, var(--cat, var(--accent)) 11%, transparent),
+      transparent 45%
     );
     opacity: 0;
     transition: opacity 0.35s ease;

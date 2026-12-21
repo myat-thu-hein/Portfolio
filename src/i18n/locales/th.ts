@@ -68,6 +68,12 @@ const th: Dictionary = {
     values: {
       graduation: '{year} (คาดการณ์)',
     },
+    stats: {
+      projects: 'โปรเจกต์ Full-Stack',
+      certifications: 'ใบรับรอง',
+      graduation: 'ปีที่คาดว่าจะจบ',
+      languages: 'ภาษา',
+    },
     strengthsTitle: 'แนวทางการทำงาน',
     strengthsSubtitle: 'คุณสมบัติทางวิชาชีพที่พร้อมนำไปใช้ในทุกทีมและทุกโปรเจกต์',
   },
@@ -83,7 +89,6 @@ const th: Dictionary = {
       tools: 'เครื่องมือและการ Deploy',
       designTools: 'เครื่องมือออกแบบ',
     },
-    sphereHint: 'ลากเพื่อหมุน',
   },
   projects: {
     eyebrow: 'ผลงาน',

@@ -68,6 +68,12 @@ const my: Dictionary = {
     values: {
       graduation: '{year} (မျှော်မှန်း)',
     },
+    stats: {
+      projects: 'Full-Stack ပရောဂျက်',
+      certifications: 'အသိအမှတ်ပြု လက်မှတ်',
+      graduation: 'ဘွဲ့ရမည့်နှစ်',
+      languages: 'ဘာသာစကား',
+    },
     strengthsTitle: 'အလုပ်လုပ်ပုံ',
     strengthsSubtitle: 'အဖွဲ့နှင့် ပရောဂျက်တိုင်းအတွက် ယူဆောင်လာနိုင်သော ကျွမ်းကျင်မှုဆိုင်ရာ အရည်အသွေးများ။',
   },
@@ -83,7 +89,6 @@ const my: Dictionary = {
       tools: 'Tool များနှင့် Deployment',
       designTools: 'ဒီဇိုင်း Tool များ',
     },
-    sphereHint: 'လှည့်ကြည့်ရန် ဆွဲပါ',
   },
   projects: {
     eyebrow: 'ပရောဂျက်',

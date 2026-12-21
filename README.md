@@ -1,16 +1,16 @@
 # Myat Thu Hein — Personal Portfolio
 
-A responsive 3D portfolio for a Full-Stack Developer internship, built with **React 19, TypeScript, Tailwind CSS v4, Vite, three.js / React Three Fiber, Motion and Lucide**. All of the professional content comes from the CV in `public/cv/Myat-Thu-Hein-Resume-FullStack.pdf`.
+A responsive portfolio for a Full-Stack Developer internship, built with **React 19, TypeScript, Tailwind CSS v4, Vite, Motion and Lucide**. All of the professional content comes from the CV in `public/cv/Myat-Thu-Hein-Resume-FullStack.pdf`.
 
 - Six sections: Hero, About, Skills, Projects, Certifications and Contact.
 - Focus: **Full-Stack Software Development and UI/UX Design**.
 - Four real projects from the CV (SmartPOS, ShopShare, AI Interview Coach, DocChat), each with a Live Demo and a GitHub button, and three certifications (IBM Full Stack Software Developer, Google UX Design, Linux System Administration).
-- **3D**: glass technology tokens orbit the portrait in the hero, and the Skills section has an interactive sphere of technologies you can spin. Both load lazily and fall back to 2D. See [3D scenes](#3d-scenes).
+- **Premium dark design**: deep near-black background, indigo-violet and cyan accents, glass navigation, bento-style cards and a calm particle wave in the hero (plain WebGL, no 3D library). See [Design system](#design-system).
 - The CV (PDF) downloads in one click from the navbar, hero, mobile menu and command palette.
-- Interactive touches: typing roles, 3D-tilt project and certificate cards, perspective scroll reveals and a <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> command palette. See [Interactive features](#interactive-features).
+- Subtle interactive touches: typing roles, gently lifting cards with a cursor-following border glow, short fade-up scroll reveals and a <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> command palette. See [Interactive features](#interactive-features).
 - Four interface languages: **English, Burmese (မြန်မာ), Thai (ไทย) and Japanese (日本語)**.
 - **Dark and light mode** (dark by default). The chosen theme and language are remembered.
-- Sticky navigation that highlights the current section, smooth scrolling, and a mobile menu.
+- A floating pill navigation bar that highlights the current section, smooth scrolling, and a mobile menu.
 - A working contact form: validation, loading, success and error states. Messages are emailed through FormSubmit with no API key; it needs a one-time activation click (see [Contact form](#contact-form)).
 - Accessible: semantic HTML, keyboard support, a skip link, focus management, honours reduced-motion settings, and passes axe WCAG 2.2 AA checks.
 - SEO: meta tags, Open Graph image, structured data (JSON-LD), and `robots.txt`/`sitemap.xml` generated at build time.
@@ -43,31 +43,20 @@ Requires Node.js 20.19+ (22 recommended).
 | --- | --- | --- |
 | **Typing roles** | Hero | Cycles `typedRoles` from `personalInfo.ts`. Screen readers hear the full list once. |
 | **Animated intro** | Hero | The name rises letter by letter, headline lines slide in, and the middle line carries a slowly drifting gradient. |
-| **3D hero** | Hero | Glass tokens (React, Next.js, TypeScript, NestJS, Figma, PostgreSQL, Tailwind CSS) orbit the portrait in front of a holographic wireframe and a field of particles. The scene leans towards the mouse and drifts with the scroll. See [3D scenes](#3d-scenes). |
-| **Interests** | Hero | The two professional interests (Full-Stack Software Developer, UI/UX Designer) link to their Skills cards. The background grid lights up around the mouse. |
-| **Skill sphere** | Skills | Every technology with a brand icon, on a 3D sphere. Drag (mouse or touch) to spin it; it keeps turning slowly on its own, and the icon under the pointer grows. The cards beside it list the same skills as text. |
-| **Project and certificate cards** | Projects, Certifications | Subtle 3D tilt (mouse only), cursor-following border glow and image zoom. Clicking a project screenshot opens the live demo. |
-| **Scroll effects** | Everywhere | Sections and cards rise and tilt upright in perspective as they scroll into view, heading lines draw in, and gentle parallax. |
+| **Particle wave** | Hero | A field of dots rolling like a slow wave along the bottom of the hero, with a soft swell under the mouse. One WebGL draw call, no library (`src/components/Hero/ParticleWave.tsx`). It stops when off screen, when the tab is hidden and when animations are paused or reduced (a still frame is shown). Without WebGL it is simply left out. |
+| **Calls to action** | Hero | **View Projects** and **Contact Me** scroll to their sections; **Download My CV** downloads the PDF. GitHub and LinkedIn sit beside the interests. |
+| **Interests** | Hero | The two professional interests (Full-Stack Software Developer, UI/UX Designer) link to their Skills cards. |
+| **Skills bento** | Skills | Full-Stack Development has an intro card plus one card per group (Frontend, Backend, Databases, Tools & deployment); UI/UX Design is one wide card. Each skill is a labelled chip with its icon. |
+| **Project cards** | Projects | Screenshot, title, tagline, summary, tech chips (first six, then "+N"), a **What I built** disclosure with the CV highlights, and GitHub / Live Demo buttons. Clicking a screenshot opens the live demo. |
+| **Card hover** | About, Skills, Projects, Certifications | Cards lift a few pixels, project and certificate borders glow under the cursor, and screenshots zoom slightly. |
+| **Scroll reveals** | Everywhere | Sections and cards fade up 18px as they scroll into view. |
 | **Command palette** | <kbd>Ctrl</kbd>+<kbd>K</kbd> / <kbd>⌘</kbd>+<kbd>K</kbd> | Keyboard shortcut only (no navbar button). Go to any section, download the CV, copy the email, open a project's live demo, switch theme / language / animations, open GitHub and LinkedIn. ARIA combobox. |
 | **Theme switch** | Navbar, mobile menu, palette | Circular reveal from the button you pressed (View Transitions API), a colour fade elsewhere, and instant with reduced motion. |
-| **Cursor glow, back-to-top** | Desktop / everywhere | The glow never replaces the cursor and is off on touch devices. The floating back-to-top button hides over the footer. |
+| **Back-to-top** | Everywhere | The floating back-to-top button hides over the footer. |
 
-**Accessibility & motion.** Everything works by keyboard. The site honours the OS "reduce motion" setting, and there is also an on-site **Pause animations** control (in the hero and the palette; WCAG 2.2.2), remembered between visits. Paused or reduced: typing becomes a static list, the 3D scenes show a still frame, looping effects stop and reveals become a plain fade. Entrance transitions still finish, so no content is ever hidden. The 3D scenes are decorative (`aria-hidden`); everything they show is also on the page as text.
+**Accessibility & motion.** Everything works by keyboard. The site honours the OS "reduce motion" setting, and there is also an on-site **Pause animations** control (in the hero and the palette; WCAG 2.2.2), remembered between visits. Paused or reduced: typing becomes a static list, the particle wave shows a still frame, looping effects stop, cards no longer lift and reveals become a plain fade. Entrance transitions still finish, so no content is ever hidden. The wave and the other background effects are decorative (`aria-hidden`).
 
-**Performance.** The initial JavaScript is about 195 KB gzip (app + React/router); the animation features (32 KB) load in the background. three.js (about 245 KB gzip) is a separate chunk that is never on the critical path: the hero scene loads once the page is idle and the skill sphere only when the Skills section comes near the screen. Project screenshots are 15–55 KB WebP files that load lazily. The hero photo is preloaded and is the Largest Contentful Paint element. Pausing animations brings idle CPU to zero.
-
-### 3D scenes
-
-The 3D layer lives in `src/components/three/`:
-
-| File | What it is |
-| --- | --- |
-| `Lazy3D.tsx` | `Hero3D` and `Skills3D`: the wrappers the page uses. They lazy-load the scenes, start and stop animation (visible on screen, tab visible, animations not paused or reduced), pick a lighter version for phones and catch any WebGL error so the page carries on without 3D. |
-| `HeroCanvas.tsx` | The hero scene. It measures the portrait on every layout change, so the tokens always orbit the photo and stay out of the text column. |
-| `SkillsCanvas.tsx` | The skill sphere. The camera distance adapts to the box, so the sphere always fits. |
-| `textures.ts` | Draws the technology icons (from the same data as `TechIcon`) onto canvas textures: no image files or network requests. |
-
-The scenes use plain three.js objects (no model files, no HDR downloads) and render only while they are on screen. On phones there are fewer objects, a lower pixel ratio and no glass refraction. Without WebGL, or with Data Saver on, the 3D is skipped: the hero shows floating 2D icons and the Skills cards sit side by side.
+**Performance.** The initial JavaScript is about 190 KB gzip (app + React/router); the animation features (32 KB) load in the background. There is no 3D library: the hero wave is under 300 lines of plain WebGL that draws a few thousand points in one call, at a capped pixel ratio, and only while it is on screen. Project screenshots are 15–55 KB WebP files that load lazily. The hero photo is preloaded and is the Largest Contentful Paint element. Pausing animations brings idle CPU to zero.
 
 ---
 
@@ -98,7 +87,7 @@ If you ever add placeholders and want to share the site before replacing them, s
 
 ### Skills
 
-Each card in `src/data/skills.ts` is one professional focus: **Full-Stack Development** (Frontend, Backend, Databases, Tools & deployment, as in the CV) and **UI/UX Design** (design practice from the Google UX Design certificate, and Figma). There are no percentage bars. Every skill with a brand icon (see `src/components/ui/techIcons.ts`) also appears on the 3D sphere.
+Each card in `src/data/skills.ts` is one professional focus: **Full-Stack Development** (Frontend, Backend, Databases, Tools & deployment, as in the CV) and **UI/UX Design** (design practice from the Google UX Design certificate, and Figma). There are no percentage bars. A category with more than two groups is shown as a bento grid (intro card + one card per group); one with one or two groups is a single wide card. Icons come from `src/components/ui/techIcons.ts`.
 
 ### Images (certificates, project screenshots)
 
@@ -198,9 +187,8 @@ Or use the CLI: `npm i -g vercel && vercel --prod`.
 src/
   components/
     Navbar/  Hero/  About/  Skills/  Projects/  Certifications/  Contact/  Footer/
-    three/              3D scenes (React Three Fiber): hero tokens, skill sphere, lazy wrappers
     CommandPalette/     Palette dialog, provider (Ctrl/⌘+K), commands
-    ui/                 Reusable primitives (Button, Section, Reveal, MotionToggle, CursorGlow, BackToTop, icons…)
+    ui/                 Reusable primitives (Button, Section, Reveal, MotionToggle, BackToTop, icons…)
   providers/            ThemeProvider, MotionPreferenceProvider
   pages/
     Home/               Single-page portfolio
@@ -209,7 +197,7 @@ src/
   data/                 ← all editable content
   i18n/                 Language provider + locales (en, my, th, ja)
   hooks/                useProfile, useSocialLinks, useScrollSpy, useTheme, useMotionPreference,
-                        useCommandPalette, useTilt, useParallax, useInViewport, useScenes3D, …
+                        useCommandPalette, useInViewport, usePageVisible, …
   utils/                content visibility, validation, contact service, scrolling, i18n formatting
   styles/globals.css    Design tokens (colours for both themes), utilities, animations
 public/                 favicon, og-image.jpg, cv/, images/profile/ (optimised photo), images/projects/ (project screenshots)
@@ -220,10 +208,11 @@ scripts/                Image optimisation, icon generation, OG image generation
 
 - **Sections**: `utils/content.ts` works out which sections have content (`visibleSections`). The home page, navbar, mobile menu and footer all render from that one list, so a hidden section disappears everywhere at once and section numbers stay sequential.
 - **Reusable UI** (`components/ui/`): `Section` + `SectionHeading` (numbered headings), `Reveal` (scroll-in fade, pure CSS), `Tag` (chips), `Button`/`buttonStyles`, `ExternalLink` (adds "opens in a new tab" for screen readers), `PulseDot`, `PlaceholderBadge`, `TechIcon`/`BrandIcons`.
-- **Animation**: the hero entrance and scroll reveals use plain CSS, so nothing waits for JavaScript. Motion handles only the interactive pieces (menu indicator, mobile menu, palette, form messages) and loads in the background. The 3D scenes (three.js) load last.
+- **Animation**: the hero entrance and scroll reveals use plain CSS, so nothing waits for JavaScript. Motion handles only the interactive pieces (menu indicator, mobile menu, palette, form messages) and loads in the background. The hero particle wave is plain WebGL in `Hero/ParticleWave.tsx`.
 
 ### Design system
 
-- **Colours**: `#0B1120` / `#111827` backgrounds, `#3B82F6` primary and `#06B6D4` secondary accents, `#263244` borders. These are defined as CSS variables in `globals.css`, with matching light-theme values. Primary buttons use a slightly deeper blue (`#2563EB`) so white text meets WCAG AA contrast.
-- **Category identities**: Full-Stack is blue, UI/UX violet and Academic amber. They are used consistently in skills and projects.
+- **Colours**: a deep near-black background (`#07080C`, raised surfaces `#0C0E14`), an indigo-violet primary accent (`#7C6CFF`) and a cyan secondary accent (`#22D3EE`), with hairline borders at 8–16% white. The light theme uses `#FBFBFD` with `#6A5AF9`. All values are CSS variables in `globals.css`. Primary buttons use a deeper violet gradient (`#5B4BEA` → `#7C3AED`) so white text meets WCAG AA contrast.
+- **Components**: pill-shaped buttons and navigation, `card` surfaces (hairline border, faint fill, 1px top highlight), numbered pill eyebrows above large section titles, and a fine film grain over the background.
+- **Category identities**: Full-Stack is indigo and UI/UX pink. They are used consistently in skills and projects.
 - **Type**: Geist and Geist Mono (self-hosted), with Noto Sans Myanmar, Thai and JP for the other languages. Burmese and Thai font files download only when that text appears; the Japanese font stylesheet loads only when Japanese is chosen.

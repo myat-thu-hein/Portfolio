@@ -68,6 +68,12 @@ const ja: Dictionary = {
     values: {
       graduation: '{year}年（予定）',
     },
+    stats: {
+      projects: 'フルスタック作品',
+      certifications: '認定資格',
+      graduation: '卒業予定',
+      languages: '話せる言語',
+    },
     strengthsTitle: '仕事への姿勢',
     strengthsSubtitle: 'チームやプロジェクトに貢献できる、私の強みです。',
   },
@@ -83,7 +89,6 @@ const ja: Dictionary = {
       tools: 'ツールとデプロイ',
       designTools: 'デザインツール',
     },
-    sphereHint: 'ドラッグで回転',
   },
   projects: {
     eyebrow: 'プロジェクト',

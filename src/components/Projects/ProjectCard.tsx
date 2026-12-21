@@ -1,17 +1,16 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
+import { useId, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { useTilt } from '@/hooks/useTilt'
 import { useI18n } from '@/i18n/context'
 import type { Project } from '@/types'
 import { cn } from '@/utils/cn'
 import { preloadProjectDetails, projectCoverTransition } from '@/utils/preload'
 import { categoryTheme } from '@/utils/projects'
+import { trackSpotlight } from '@/utils/scroll'
 import { GitHubIcon } from '../ui/BrandIcons'
 import { buttonStyles } from '../ui/buttonStyles'
 import { ExternalLink } from '../ui/ExternalLink'
 import { PlaceholderBadge } from '../ui/PlaceholderBadge'
-import { Tag } from '../ui/Tag'
 import { TechIcon } from '../ui/TechIcon'
 import { ProjectCover } from './ProjectCover'
 
@@ -24,20 +23,31 @@ export function ProjectCard({ project }: { project: Project }) {
   const caseStudyHref = `/projects/${project.slug}`
   const shownTech = project.technologies.slice(0, MAX_TECH)
   const hiddenTech = project.technologies.slice(MAX_TECH)
-  const tilt = useTilt<HTMLElement>()
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
   // Clicking the image opens the live demo (or the case study / repository when there is no demo).
   const coverHref = links.demo ?? (caseStudy ? undefined : links.github)
 
-  const cover = <ProjectCover project={project} className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]" />
-  const coverClass = 'relative block aspect-[16/10] overflow-hidden border-b border-line bg-bg-sunken'
+  const cover = (
+    <>
+      <ProjectCover project={project} sizes="(min-width: 1184px) 560px, (min-width: 768px) 46vw, 100vw" className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.035]" />
+      <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/35 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-90" />
+      {coverHref && (
+        <span className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white text-zinc-900 opacity-0 shadow-lg transition-[opacity,translate] duration-300 group-hover:opacity-100 sm:translate-y-1 sm:group-hover:translate-y-0">
+          <ArrowUpRight className="size-4" />
+        </span>
+      )}
+    </>
+  )
+  const coverClass = 'relative block aspect-[16/10] overflow-hidden rounded-[1.15rem] border border-line bg-bg-sunken'
 
   return (
     <article
-      {...tilt}
       onPointerEnter={caseStudy ? preloadProjectDetails : undefined}
+      onPointerMove={trackSpotlight}
       className={cn(
         `cat-${categoryTheme(primary)}`,
-        'tilt-card border-glow group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface hover:border-cat/35 hover:shadow-lift',
+        'card hover-lift border-glow group flex h-full flex-col rounded-[1.6rem] p-2 hover:border-cat/30 hover:shadow-lift',
       )}
     >
       {/* The cover repeats a link that is also available as a labelled button below, so it is hidden from assistive tech. */}
@@ -57,13 +67,15 @@ export function ProjectCard({ project }: { project: Project }) {
           {cover}
         </Link>
       ) : (
-        <div className={coverClass}>{cover}</div>
+        <div aria-hidden className={coverClass}>
+          {cover}
+        </div>
       )}
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col px-4 pb-4 pt-5 sm:px-5 sm:pb-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 lang="en" className="text-xl font-semibold tracking-tight text-fg">
+            <h3 lang="en" className="text-xl font-semibold tracking-tight text-fg sm:text-[1.375rem]">
               {project.title}
             </h3>
             {project.tagline && <p className="mt-1 text-sm font-medium text-cat-fg">{l(project.tagline)}</p>}
@@ -71,46 +83,67 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.isPlaceholder && <PlaceholderBadge />}
         </div>
 
-        {/* What I built (from the CV) */}
-        <p className="sr-only">{t.projects.highlights}</p>
-        <ul className="mt-4 space-y-2.5">
-          {project.highlights.map((point, i) => (
-            <li key={i} className="flex gap-3 text-[0.9375rem] leading-relaxed text-fg-muted">
-              <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-cat shadow-[0_0_10px_var(--cat)]" />
-              <span>{l(point)}</span>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-3 text-[0.9375rem] leading-relaxed text-fg-muted">{l(project.summary)}</p>
 
         {project.technologies.length > 0 && (
           <div className="mt-5">
             <p className="sr-only">{t.projects.technologies}</p>
             <ul className="flex flex-wrap gap-1.5">
-              {shownTech.map((tech, i) => (
-                <Tag
+              {shownTech.map((tech) => (
+                <li
                   key={tech}
-                  as="li"
                   lang="en"
-                  style={{ '--i': i } as CSSProperties}
-                  className="transition-[translate,border-color,color] duration-300 [transition-delay:calc(var(--i)*35ms)] group-hover:-translate-y-0.5 group-hover:border-cat/40 group-hover:text-fg"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-sunken/70 px-2.5 py-1 text-xs font-medium text-fg-muted transition-colors group-hover:border-cat/25 dark:bg-white/[0.03]"
                 >
-                  <TechIcon name={tech} className="size-3" />
+                  <TechIcon name={tech} className="size-3 text-cat-fg" />
                   {tech}
-                </Tag>
+                </li>
               ))}
               {hiddenTech.length > 0 && (
-                <Tag as="li" lang="en" className="border-dashed text-fg-subtle">
+                <li lang="en" className="inline-flex items-center rounded-full border border-dashed border-line px-2.5 py-1 text-xs font-medium text-fg-subtle">
                   <span aria-hidden title={hiddenTech.join(', ')}>
                     +{hiddenTech.length}
                   </span>
                   <span className="sr-only">{hiddenTech.join(', ')}</span>
-                </Tag>
+                </li>
               )}
             </ul>
           </div>
         )}
 
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-7">
+        {/* What I built (from the CV), folded away to keep the cards calm */}
+        {project.highlights.length > 0 && (
+          <div className="mt-5 border-t border-line pt-1">
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={panelId}
+              onClick={() => setOpen((v) => !v)}
+              className="group/toggle flex w-full items-center justify-between gap-3 rounded-lg py-2.5 text-left text-sm font-medium text-fg transition-colors hover:text-cat-fg"
+            >
+              {t.projects.highlights}
+              <span className="grid size-7 place-items-center rounded-full border border-line transition-colors group-hover/toggle:border-cat/40">
+                <ChevronDown aria-hidden className={cn('size-4 transition-transform duration-300', open && 'rotate-180')} />
+              </span>
+            </button>
+            <div
+              id={panelId}
+              inert={!open}
+              className={cn('grid transition-[grid-template-rows,opacity] duration-300 ease-out', open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')}
+            >
+              <ul className="space-y-2.5 overflow-hidden">
+                {project.highlights.map((point, i) => (
+                  <li key={i} className={cn('flex gap-3 text-sm leading-relaxed text-fg-muted', i === project.highlights.length - 1 && 'pb-2')}>
+                    <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-cat" />
+                    <span>{l(point)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
           {links.github && (
             <ExternalLink href={links.github} className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
               <GitHubIcon className="size-4" />
