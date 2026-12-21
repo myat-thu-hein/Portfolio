@@ -75,11 +75,11 @@ export function Contact() {
         <div className="card rounded-[2rem] p-2 shadow-lift">
           <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             {/* Contact details */}
-            <div className="relative flex flex-col overflow-hidden rounded-[1.6rem] border border-line bg-bg-sunken/80 p-3 xs:p-4 sm:p-7 dark:bg-white/[0.02]">
+            <div className={cn('relative flex flex-col overflow-hidden rounded-[1.6rem] border border-line bg-bg-sunken/80 p-3 xs:p-4 sm:p-7 dark:bg-white/[0.02]', !availability.open && 'lg:justify-center')}>
               <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/15 blur-3xl" />
               <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,#000,transparent_60%)]" />
 
-              <ul className="relative mb-6 space-y-2.5">
+              <ul className={cn('relative space-y-2.5', availability.open && 'mb-6')}>
                 {links.flatMap(({ key, icon: Icon, label, handle, href, external }) => {
                   const row = <MethodRow icon={<Icon aria-hidden className="size-[1.125rem]" />} label={label} value={handle} valueLang="en" linked />
                   // The phone number sits right after the email address.

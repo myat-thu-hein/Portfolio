@@ -99,8 +99,8 @@ export const personalInfo = {
   },
 
   availability: {
-    /** Set to false to hide the availability badge in the hero */
-    open: true,
+    /** Set to true to show this availability badge in the hero and the Contact section */
+    open: false,
     text: {
       en: 'Available for internships · June – September 2027',
       my: 'Internship အတွက် အဆင်သင့် · ၂၀၂၇ ဇွန် – စက်တင်ဘာ',
