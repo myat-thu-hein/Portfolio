@@ -98,18 +98,30 @@ export function Certifications() {
         title={t.certifications.title}
         subtitle={t.certifications.subtitle}
       />
-      <ul className={cn('grid grid-cols-1 gap-5 lg:gap-6', single ? 'max-w-4xl' : 'sm:grid-cols-2 lg:grid-cols-3')}>
-        {visibleCertifications.map((cert, i) => (
-          <Reveal
-            as="li"
-            key={`${cert.title}-${i}`}
-            delay={(i % 3) * 0.06}
-            // Two columns on tablets: an odd last card sits centred under the others
-            className="sm:last:odd:col-span-2 sm:last:odd:mx-auto sm:last:odd:w-[calc(50%-0.625rem)] lg:last:odd:col-span-1 lg:last:odd:w-auto"
-          >
-            <CertificationCard cert={cert} wide={single} />
-          </Reveal>
-        ))}
+      {/* Desktop: three per row on a 6-column grid, so an incomplete last row can be centred.
+          Tablet: two per row, and an odd last card sits centred under the others. */}
+      <ul className={cn('grid grid-cols-1 gap-5 lg:gap-6', single ? 'max-w-4xl' : 'sm:grid-cols-2 lg:grid-cols-6')}>
+        {visibleCertifications.map((cert, i) => {
+          const count = visibleCertifications.length
+          const remainder = count % 3
+          return (
+            <Reveal
+              as="li"
+              key={`${cert.title}-${i}`}
+              delay={(i % 3) * 0.06}
+              className={cn(
+                !single && [
+                  'lg:col-span-2',
+                  'sm:last:odd:col-span-2 sm:last:odd:mx-auto sm:last:odd:w-[calc(50%-0.625rem)] lg:last:odd:col-span-2 lg:last:odd:mx-0 lg:last:odd:w-auto',
+                  remainder === 2 && i === count - 2 && 'lg:col-start-2',
+                  remainder === 1 && i === count - 1 && 'lg:col-start-3',
+                ],
+              )}
+            >
+              <CertificationCard cert={cert} wide={single} />
+            </Reveal>
+          )
+        })}
       </ul>
     </Section>
   )

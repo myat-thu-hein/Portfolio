@@ -1,6 +1,6 @@
 /* ==================================================================
    CERTIFICATIONS
-   Only list certifications you actually hold (these match the CV).
+   Only list certifications you actually hold.
    Each one appears as a card in the Certifications section.
 
    Fields
@@ -45,5 +45,17 @@ export const certifications: Certification[] = [
     issuer: 'Edureka',
     image: '/images/certifications/LinuxSystem.webp',
     credentialUrl: 'https://www.coursera.org/account/accomplishments/specialization/certificate/39W6Z82AI9JY',
+  },
+  {
+    title: 'Google IT Support',
+    issuer: 'Google',
+    image: '/images/certifications/ITSupport.webp',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/professional-cert/certificate/UZGPTQ2LAIJ0',
+  },
+  {
+    title: 'Network Fundamentals',
+    issuer: 'Cisco',
+    image: '/images/certifications/NetworkFundamentals.webp',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/specialization/certificate/JU9VQ4S77RT2',
   },
 ]

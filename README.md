@@ -4,7 +4,7 @@ A responsive portfolio for a Full-Stack Developer internship, built with **React
 
 - Six sections: Hero, About, Skills, Projects, Certifications and Contact.
 - Focus: **Full-Stack Software Development and UI/UX Design**.
-- Four real projects from the CV (SmartPOS, ShopShare, AI Interview Coach, DocChat), each with a Live Demo and a GitHub button, and three certifications (IBM Full Stack Software Developer, Google UX Design, Linux System Administration).
+- Four real projects from the CV (SmartPOS, ShopShare, AI Interview Coach, DocChat), each with a Live Demo and a GitHub button, and five certifications (IBM Full Stack Software Developer, Google UX Design, Linux System Administration, Google IT Support, Cisco Network Fundamentals).
 - **Premium dark design**: deep near-black background, indigo-violet and cyan accents, glass navigation, bento-style cards and a calm particle wave in the hero (plain WebGL, no 3D library). See [Design system](#design-system).
 - The CV (PDF) downloads in one click from the navbar, hero, mobile menu and command palette.
 - Subtle interactive touches: typing roles, gently lifting cards with a cursor-following border glow, short fade-up scroll reveals and a <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> command palette. See [Interactive features](#interactive-features).
