@@ -51,13 +51,6 @@ export const personalInfo = {
     ja: 'フルスタック開発者のインターンシップ',
   } satisfies LocalizedString,
 
-  /** Internship availability from the CV (hero badge, About) */
-  internshipAvailability: {
-    en: 'June – September 2027 (4 months)',
-    my: '၂၀၂၇ ဇွန် – စက်တင်ဘာ (၄ လ)',
-    th: 'มิถุนายน – กันยายน 2027 (4 เดือน)',
-    ja: '2027年6月〜9月（4か月）',
-  } satisfies LocalizedString,
 
   /** Languages you speak (About section). Add, remove or reorder entries. */
   languages: [
@@ -102,10 +95,10 @@ export const personalInfo = {
     /** Set to true to show this availability badge in the hero and the Contact section */
     open: false,
     text: {
-      en: 'Available for internships · June – September 2027',
-      my: 'Internship အတွက် အဆင်သင့် · ၂၀၂၇ ဇွန် – စက်တင်ဘာ',
-      th: 'พร้อมฝึกงาน · มิถุนายน – กันยายน 2027',
-      ja: 'インターンシップ受付中 · 2027年6月〜9月',
+      en: 'Available for internships',
+      my: 'Internship အတွက် အဆင်သင့်',
+      th: 'พร้อมฝึกงาน',
+      ja: 'インターンシップ受付中',
     } satisfies LocalizedString,
   },
 
@@ -151,12 +144,6 @@ export const personalInfo = {
       my: 'Next.js၊ NestJS၊ FastAPI နှင့် PostgreSQL တို့ဖြင့် Real-time POS စနစ်၊ AI ပါဝင်သော ဆိုင်ပေါင်းစုံ Marketplace၊ AI Interview Coach နှင့် စာရွက်စာတမ်း Q&A App စသည့် Full-Stack Web App များကို တည်ဆောက်ထားပါသည်။ IBM Full Stack Software Developer နှင့် Google UX Design Professional Certificate များကို ရရှိထားပါသည်။',
       th: 'สร้างเว็บแอปแบบ Full-Stack ด้วย Next.js, NestJS, FastAPI และ PostgreSQL ได้แก่ ระบบขายหน้าร้านแบบเรียลไทม์ มาร์เก็ตเพลสหลายร้านค้าที่ขับเคลื่อนด้วย AI โค้ชสัมภาษณ์งานด้วย AI และแอปถาม-ตอบจากเอกสาร และสำเร็จหลักสูตร IBM Full Stack Software Developer และ Google UX Design Professional Certificate',
       ja: 'Next.js、NestJS、FastAPI、PostgreSQL を使って、リアルタイム POS システム、AI を活用したマルチベンダー型マーケットプレイス、AI 面接コーチ、ドキュメント Q&A アプリといったフルスタックの Web アプリを開発してきました。IBM Full Stack Software Developer と Google UX Design のプロフェッショナル認定を取得しています。',
-    },
-    {
-      en: "I'm available for an internship from June to September 2027 (4 months).",
-      my: '၂၀၂၇ ခုနှစ် ဇွန်လမှ စက်တင်ဘာလအထိ (၄ လ) Internship အတွက် အဆင်သင့်ဖြစ်ပါသည်။',
-      th: 'พร้อมฝึกงานตั้งแต่เดือนมิถุนายนถึงกันยายน 2027 (4 เดือน)',
-      ja: '2027年6月から9月まで（4か月間）インターンシップが可能です。',
     },
   ] satisfies LocalizedString[],
 }

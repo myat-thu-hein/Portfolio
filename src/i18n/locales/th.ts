@@ -62,7 +62,6 @@ const th: Dictionary = {
       location: 'ที่อยู่',
       degree: 'ปริญญา',
       seeking: 'กำลังมองหา',
-      availability: 'ช่วงเวลาที่พร้อมฝึกงาน',
       languages: 'ภาษา',
     },
     values: {
@@ -155,7 +154,7 @@ const th: Dictionary = {
   contact: {
     eyebrow: 'ติดต่อ',
     title: 'มาเชื่อมต่อและสร้างสิ่งที่ยอดเยี่ยมไปด้วยกัน',
-    description: 'กำลังมองหาโอกาสฝึกงานตำแหน่ง Full-Stack Developer และพร้อมฝึกงานตั้งแต่เดือนมิถุนายนถึงกันยายน 2027 หากคิดว่าสามารถช่วยทีมของคุณได้ ยินดีรับฟังเสมอ',
+    description: 'กำลังมองหาโอกาสฝึกงานตำแหน่ง Full-Stack Developer หากคิดว่าสามารถช่วยทีมของคุณได้ ยินดีรับฟังเสมอ',
     methods: {
       email: 'อีเมล',
       github: 'GitHub',

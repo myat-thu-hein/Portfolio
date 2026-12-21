@@ -62,7 +62,6 @@ const ja: Dictionary = {
       location: '所在地',
       degree: '学位',
       seeking: '希望',
-      availability: 'インターン可能期間',
       languages: '言語',
     },
     values: {
@@ -156,7 +155,7 @@ const ja: Dictionary = {
   contact: {
     eyebrow: 'お問い合わせ',
     title: 'つながり、一緒に素晴らしいものをつくりましょう。',
-    description: 'フルスタック開発者のインターンシップを探しています。2027年6月から9月まで参加可能です。チームに貢献できそうでしたら、ぜひご連絡ください。',
+    description: 'フルスタック開発者のインターンシップを探しています。チームに貢献できそうでしたら、ぜひご連絡ください。',
     methods: {
       email: 'メール',
       github: 'GitHub',

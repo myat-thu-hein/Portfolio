@@ -3,7 +3,6 @@ import {
   Brain,
   BriefcaseBusiness,
   Building2,
-  CalendarCheck,
   CalendarDays,
   GraduationCap,
   Languages,
@@ -51,7 +50,6 @@ export function About() {
     { icon: GraduationCap, label: t.about.fields.graduation, value: profile.graduationExpected },
     { icon: MapPin, label: t.about.fields.location, value: profile.location },
     { icon: BriefcaseBusiness, label: t.about.fields.seeking, value: profile.seeking },
-    { icon: CalendarCheck, label: t.about.fields.availability, value: profile.availability },
     { icon: Languages, label: t.about.fields.languages, value: profile.languages },
   ]
 

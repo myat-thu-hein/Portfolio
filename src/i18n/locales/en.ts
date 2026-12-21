@@ -62,7 +62,6 @@ const en = {
       location: 'Location',
       degree: 'Degree',
       seeking: 'Looking for',
-      availability: 'Internship availability',
       languages: 'Languages',
     },
     values: {
@@ -156,7 +155,7 @@ const en = {
   contact: {
     eyebrow: 'Contact',
     title: 'Let’s Connect and Build Something Great.',
-    description: 'I’m seeking a Full-Stack Developer internship and I’m available from June to September 2027. If you think I could contribute to your team, I’d love to hear from you.',
+    description: 'I’m seeking a Full-Stack Developer internship. If you think I could contribute to your team, I’d love to hear from you.',
     methods: {
       email: 'Email',
       github: 'GitHub',

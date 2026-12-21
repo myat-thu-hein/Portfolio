@@ -62,7 +62,6 @@ const my: Dictionary = {
       location: 'နေရပ်',
       degree: 'ဘွဲ့',
       seeking: 'ရှာဖွေနေသည်',
-      availability: 'Internship ဆင်းနိုင်သည့်ကာလ',
       languages: 'ဘာသာစကားများ',
     },
     values: {
@@ -156,7 +155,7 @@ const my: Dictionary = {
   contact: {
     eyebrow: 'ဆက်သွယ်ရန်',
     title: 'ချိတ်ဆက်ပြီး ကောင်းမွန်သည့်အရာများကို အတူတကွ တည်ဆောက်ကြစို့။',
-    description: 'Full-Stack Developer Internship ကို ရှာဖွေနေပြီး ၂၀၂၇ ဇွန်လမှ စက်တင်ဘာလအထိ ဆင်းနိုင်ပါသည်။ သင့်အဖွဲ့အတွက် အထောက်အကူ ဖြစ်နိုင်မည်ဆိုပါက ဆက်သွယ်ပေးပါ။',
+    description: 'Full-Stack Developer Internship ကို ရှာဖွေနေပါသည်။ သင့်အဖွဲ့အတွက် အထောက်အကူ ဖြစ်နိုင်မည်ဆိုပါက ဆက်သွယ်ပေးပါ။',
     methods: {
       email: 'အီးမေးလ်',
       github: 'GitHub',
